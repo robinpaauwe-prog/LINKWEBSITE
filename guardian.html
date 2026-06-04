@@ -1,0 +1,943 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINK Guardian — Veiligheid op de piste | LINK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    a,b,body,canvas,div,em,figure,footer,form,h1,h2,h3,h4,h5,h6,header,html,i,img,label,li,menu,nav,ol,output,p,section,small,span,strong,table,tbody,td,th,thead,tr,ul {
+      border:0; font-size:100%; margin:0; padding:0; vertical-align:baseline;
+    }
+    body,html { min-height:100%; width:100%; -webkit-font-smoothing:antialiased; }
+    ul { list-style:none; }
+    a { text-decoration:none; color:inherit; }
+    img { max-width:100%; height:auto; display:block; }
+    html { scroll-behavior:smooth; }
+    ::selection { background:#FF6A00; color:#fff; }
+
+    :root {
+      --zwart:      #0D0D0D;
+      --zwart-mid:  #1A1A1A;
+      --zwart-opp:  #242424;
+      --oranje:     #FF6A00;
+      --oranje-dark:#E05800;
+      --oranje-glow:rgba(255,106,0,0.18);
+      --wit:        #FEFEFE;
+      --sneeuw:     #F4F6F8;
+      --grijs:      #8B9AAB;
+      --grijs-mid:  #5A6A7A;
+      --font:       'Montserrat', Arial, sans-serif;
+      --font-mono:  'Roboto Mono', 'Courier New', monospace;
+      --margin:     clamp(20px, 6vw, 96px);
+      --radius-card:20px;
+    }
+
+    body {
+      font-family:var(--font);
+      font-weight:400;
+      color:#fff;
+      line-height:1;
+      overflow-x:hidden;
+      background:var(--zwart);
+    }
+
+    /* ── NAV ── */
+    /* navbar stijlen komen uit navbar.js */
+
+    /* ── BREADCRUMB HERO ── */
+    .product-hero {
+      padding-top:64px; /* nav height */
+      background:var(--zwart);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+    .product-hero-inner {
+      max-width:1200px; margin:0 auto;
+      padding:.9rem var(--margin);
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .breadcrumb-nav {
+      display:flex; align-items:center; gap:.5rem;
+      font-size:.78rem; color:rgba(255,255,255,0.4);
+    }
+    .breadcrumb-nav a { color:rgba(255,255,255,0.4); transition:color .2s; }
+    .breadcrumb-nav a:hover { color:rgba(255,255,255,0.8); }
+    .breadcrumb-nav span.sep { color:rgba(255,255,255,0.2); }
+    .breadcrumb-nav span.current { color:rgba(255,255,255,0.75); font-weight:500; }
+    .breadcrumb-actions { display:flex; gap:.5rem; }
+    .icon-btn {
+      width:36px; height:36px; border-radius:50%;
+      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:background .2s, border-color .2s;
+      color:rgba(255,255,255,0.55);
+    }
+    .icon-btn:hover, .icon-btn.active { background:rgba(255,106,0,0.15); border-color:rgba(255,106,0,0.4); color:#FF6A00; }
+    .icon-btn svg { width:16px; height:16px; }
+
+    /* ── PRODUCT MAIN SECTION ── */
+    .product-wrap {
+      max-width:1200px; margin:0 auto;
+      padding:clamp(2rem,5vw,4rem) var(--margin) clamp(3rem,6vw,6rem);
+    }
+    .product-grid {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+      gap:clamp(2.5rem,5vw,6rem);
+      align-items:start;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-wrap {
+      display:flex; flex-direction:column; gap:1rem;
+      position:sticky; top:80px;
+    }
+    .gallery-main {
+      position:relative;
+      aspect-ratio:4/5;
+      border-radius:var(--radius-card);
+      overflow:hidden;
+      background:#13131c;
+      border:1px solid rgba(255,255,255,0.07);
+    }
+    .gallery-slide {
+      position:absolute; inset:0;
+      opacity:0;
+      transform:scale(0.97) translateY(10px);
+      transition:opacity .45s ease, transform .45s ease;
+      pointer-events:none;
+    }
+    .gallery-slide.active {
+      opacity:1; transform:none; pointer-events:auto;
+    }
+    .gallery-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+    .gallery-slide svg { width:100%; height:100%; display:block; }
+
+    /* Prev / next arrow buttons */
+    .gallery-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:38px; height:38px; border-radius:50%;
+      background:rgba(13,13,13,0.7); border:1px solid rgba(255,255,255,0.12);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; z-index:5;
+      transition:background .2s, border-color .2s;
+      color:rgba(255,255,255,0.7);
+    }
+    .gallery-arrow:hover { background:rgba(255,106,0,0.25); border-color:rgba(255,106,0,0.5); color:#fff; }
+    .gallery-arrow svg { width:16px; height:16px; }
+    .gallery-arrow-prev { left:.75rem; }
+    .gallery-arrow-next { right:.75rem; }
+
+    .gallery-thumbs {
+      display:flex; gap:.55rem;
+    }
+    .gallery-thumb {
+      flex:1; aspect-ratio:4/5;
+      border-radius:10px; overflow:hidden; cursor:pointer;
+      border:2px solid transparent; transition:border-color .2s, opacity .2s;
+      background:#13131c;
+    }
+    .gallery-thumb.active { border-color:var(--oranje); }
+    .gallery-thumb img, .gallery-thumb svg {
+      width:100%; height:100%; object-fit:cover; display:block;
+      opacity:.55; transition:opacity .2s;
+    }
+    .gallery-thumb.active img, .gallery-thumb.active svg,
+    .gallery-thumb:hover img, .gallery-thumb:hover svg { opacity:1; }
+
+    .gallery-footer {
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .gallery-counter {
+      font-family:var(--font-mono); font-size:.68rem;
+      color:rgba(255,255,255,0.35); letter-spacing:.1em;
+    }
+    .gallery-compare-btn {
+      display:inline-flex; align-items:center; gap:.4rem;
+      font-size:.75rem; font-weight:600; color:rgba(255,255,255,0.45);
+      border:1px solid rgba(255,255,255,0.12); border-radius:100px;
+      padding:.35rem .9rem; cursor:pointer; background:transparent;
+      transition:border-color .2s, color .2s;
+    }
+    .gallery-compare-btn:hover { border-color:rgba(255,106,0,0.4); color:var(--oranje); }
+    .gallery-compare-btn svg { width:13px; height:13px; }
+
+    /* ── PRODUCT INFO ── */
+    .product-info { display:flex; flex-direction:column; }
+
+    .product-variant-badge {
+      display:inline-flex; align-items:center; gap:.5rem;
+      border-radius:100px; padding:.4rem 1rem; margin-bottom:1.2rem;
+      font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      background:rgba(255,106,0,0.12); border:1px solid rgba(255,106,0,0.3); color:var(--oranje);
+      width:fit-content;
+    }
+    .badge-dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+
+    .product-name {
+      font-size:clamp(2rem,4vw,3.2rem);
+      font-weight:900; letter-spacing:-.03em; line-height:1.05;
+      color:#fff; margin-bottom:.5rem;
+    }
+    .product-subtitle {
+      font-size:1rem; color:rgba(255,255,255,0.45); font-weight:400;
+      margin-bottom:2rem; line-height:1.6;
+    }
+
+    /* Price */
+    .price-row {
+      display:flex; align-items:baseline; gap:.75rem; margin-bottom:.45rem; flex-wrap:wrap;
+    }
+    .price-main {
+      font-size:2.8rem; font-weight:900; color:#fff; letter-spacing:-.02em;
+    }
+    .price-original {
+      font-size:1.15rem; font-weight:500;
+      color:rgba(255,255,255,0.3);
+      text-decoration:line-through;
+    }
+    .price-early-badge {
+      font-size:.65rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
+      background:rgba(255,106,0,0.15); border:1px solid rgba(255,106,0,0.4); color:var(--oranje);
+      padding:.25rem .7rem; border-radius:100px;
+    }
+    .price-note {
+      font-size:.8rem; color:rgba(255,255,255,0.35); margin-bottom:2rem; line-height:1.6;
+    }
+
+    /* Color selector */
+    .color-selector { margin-bottom:1.75rem; }
+    .color-label {
+      font-size:.8rem; color:rgba(255,255,255,0.5); margin-bottom:.75rem; display:block;
+    }
+    .color-label strong { color:#fff; font-weight:600; }
+    .color-swatches { display:flex; gap:.65rem; }
+    .color-swatch {
+      width:28px; height:28px; border-radius:50%; cursor:pointer;
+      border:2.5px solid transparent; outline:none;
+      transition:transform .15s, border-color .15s;
+      flex-shrink:0;
+    }
+    .color-swatch:hover { transform:scale(1.12); }
+    .color-swatch.active {
+      border-color:#fff;
+      box-shadow:0 0 0 3px rgba(255,255,255,0.15);
+    }
+
+    /* CTA buttons */
+    .product-actions { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .btn-oranje {
+      background:var(--oranje); color:#fff; font-weight:700; font-size:.92rem;
+      padding:.9rem 2.1rem; border-radius:100px; display:inline-flex; align-items:center; gap:.45rem;
+      transition:background .2s, transform .2s, box-shadow .2s;
+      font-family:var(--font); letter-spacing:.01em; cursor:pointer; border:none; flex:1; justify-content:center;
+    }
+    .btn-oranje:hover { background:var(--oranje-dark); transform:translateY(-2px); box-shadow:0 10px 28px rgba(255,106,0,0.4); }
+    .btn-ghost {
+      background:transparent; color:rgba(255,255,255,0.8); font-weight:600; font-size:.92rem;
+      padding:.9rem 2rem; border:1.5px solid rgba(255,255,255,0.2); border-radius:100px;
+      display:inline-flex; align-items:center; gap:.45rem; justify-content:center;
+      transition:border-color .2s, background .2s, color .2s;
+      font-family:var(--font); cursor:pointer; flex:1;
+    }
+    .btn-ghost:hover { border-color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.06); color:#fff; }
+
+    /* Tags */
+    .product-tags { display:flex; flex-wrap:wrap; gap:.55rem; margin-bottom:2rem; }
+    .product-tag {
+      display:inline-flex; align-items:center; gap:.45rem;
+      font-size:.78rem; font-weight:500; color:rgba(255,255,255,0.65);
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09);
+      border-radius:100px; padding:.38rem .85rem;
+    }
+    .product-tag svg { width:13px; height:13px; flex-shrink:0; color:var(--oranje); }
+
+    /* Description */
+    .product-description {
+      font-size:.9rem; line-height:1.78; color:rgba(255,255,255,0.52);
+      margin-bottom:1.75rem;
+    }
+    .product-description a { color:var(--oranje); font-weight:600; }
+    .product-description a:hover { text-decoration:underline; }
+
+    /* Feature mini list */
+    .product-feature-list { display:flex; flex-direction:column; gap:1rem; margin-bottom:2rem; }
+    .product-feature-item { display:flex; align-items:flex-start; gap:.85rem; }
+    .pf-icon {
+      width:30px; height:30px; border-radius:50%; background:rgba(255,106,0,0.12);
+      border:1px solid rgba(255,106,0,0.25); display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; margin-top:2px;
+    }
+    .pf-icon svg { width:14px; height:14px; stroke:var(--oranje); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .pf-text h4 { font-size:.88rem; font-weight:700; color:#fff; margin-bottom:.22rem; }
+    .pf-text p { font-size:.8rem; line-height:1.62; color:rgba(255,255,255,0.45); }
+
+    .product-divider {
+      border:none; border-top:1px solid rgba(255,255,255,0.07);
+      margin:1.5rem 0 1.75rem;
+    }
+
+    /* Seller card */
+    .seller-row {
+      display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    }
+    .seller-left { display:flex; align-items:center; gap:.9rem; }
+    .seller-avatar {
+      width:44px; height:44px; border-radius:50%;
+      background:linear-gradient(135deg, var(--oranje), var(--oranje-dark));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:.85rem; color:#fff; flex-shrink:0;
+    }
+    .seller-name { font-size:.88rem; font-weight:600; color:#fff; margin-bottom:.3rem; }
+    .seller-stars { display:flex; gap:2px; }
+    .seller-stars span { color:#f59e0b; font-size:.9rem; }
+    .seller-stars .star-score {
+      font-size:.75rem; color:rgba(255,255,255,0.4);
+      margin-left:.4rem; font-family:var(--font-mono);
+    }
+    .seller-link {
+      font-size:.8rem; font-weight:600; color:var(--oranje);
+      border-bottom:1.5px solid var(--oranje); padding-bottom:1px;
+      transition:opacity .2s; white-space:nowrap;
+    }
+    .seller-link:hover { opacity:.7; }
+
+    /* ── SPECS STRIP ── */
+    .specs-strip {
+      background:var(--zwart-mid, #1a1a1a);
+      border-top:1px solid rgba(255,255,255,0.06);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      padding:clamp(1.5rem,3vw,2.5rem) var(--margin);
+      display:flex; justify-content:center; gap:clamp(2rem,6vw,6rem); flex-wrap:wrap;
+    }
+    .spec-item { text-align:center; }
+    .spec-value {
+      font-size:clamp(1.4rem,3vw,2rem); font-weight:900; color:#fff;
+      line-height:1; margin-bottom:.35rem; letter-spacing:-.02em;
+    }
+    .spec-label {
+      font-size:.65rem; color:rgba(255,255,255,0.4);
+      text-transform:uppercase; letter-spacing:.16em; font-weight:600;
+    }
+
+    /* ── FEATURES SECTION ── */
+    .features-section {
+      background:var(--zwart); padding:clamp(60px,8vw,100px) var(--margin);
+    }
+    .section-header { max-width:560px; margin-bottom:3.5rem; }
+    .section-label { font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--oranje); margin-bottom:1rem; }
+    .section-title { font-size:clamp(1.8rem,3.5vw,3rem); font-weight:900; color:#fff; line-height:1.08; letter-spacing:-.03em; }
+
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .feature-card {
+      background:var(--zwart-mid, #1a1a1a); border:1px solid rgba(255,255,255,0.07);
+      border-radius:var(--radius-card); padding:2rem 1.75rem;
+      transition:border-color .2s, transform .2s;
+    }
+    .feature-card:hover { border-color:rgba(255,106,0,0.35); transform:translateY(-4px); }
+    .feature-number { font-size:.62rem; font-weight:700; letter-spacing:.18em; color:var(--oranje); text-transform:uppercase; margin-bottom:1.25rem; font-family:var(--font-mono); }
+    .feature-icon {
+      width:50px; height:50px; border-radius:12px; background:rgba(255,106,0,0.1);
+      display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;
+    }
+    .feature-icon svg { width:22px; height:22px; stroke:var(--oranje); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .feature-card h3 { font-size:1.1rem; font-weight:800; color:#fff; margin-bottom:.65rem; letter-spacing:-.01em; }
+    .feature-card p { font-size:.84rem; line-height:1.72; color:rgba(255,255,255,0.5); }
+
+    /* ── RELATED PRODUCTS ── */
+    .related-section {
+      background:#111118; border-top:1px solid rgba(255,255,255,0.06);
+      padding:clamp(60px,8vw,100px) var(--margin);
+    }
+    .related-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; margin-top:2.5rem; }
+    .related-card {
+      background:var(--zwart-mid, #1a1a1a); border:1px solid rgba(255,255,255,0.07);
+      border-radius:16px; overflow:hidden; transition:border-color .2s, transform .2s;
+      cursor:pointer;
+    }
+    .related-card:hover { border-color:rgba(255,106,0,0.3); transform:translateY(-4px); }
+    .related-card-img { aspect-ratio:4/3; overflow:hidden; background:#0d0d14; }
+    .related-card-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+    .related-card:hover .related-card-img img { transform:scale(1.04); }
+    .related-card-img svg { width:100%; height:100%; display:block; }
+    .related-card-body { padding:1.1rem 1.25rem 1.4rem; }
+    .related-card-label { font-size:.62rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--oranje); margin-bottom:.4rem; font-family:var(--font-mono); }
+    .related-card-name { font-size:.92rem; font-weight:700; color:#fff; margin-bottom:.3rem; }
+    .related-card-price { font-size:.8rem; color:rgba(255,255,255,0.4); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background:var(--zwart-mid, #1a1a1a);
+      padding:clamp(60px,8vw,100px) var(--margin);
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.06);
+    }
+    .cta-section h2 { font-size:clamp(1.8rem,3.5vw,3rem); font-weight:900; color:#fff; margin-bottom:1rem; letter-spacing:-.03em; }
+    .cta-section p { font-size:.95rem; color:rgba(255,255,255,0.5); line-height:1.72; max-width:460px; margin:0 auto 2.5rem; }
+    .cta-form { display:flex; gap:.7rem; justify-content:center; flex-wrap:wrap; max-width:440px; margin:0 auto; }
+    .cta-input {
+      flex:1; min-width:190px;
+      background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.14);
+      border-radius:100px; padding:.85rem 1.4rem;
+      color:#fff; font-family:var(--font); font-size:.88rem; outline:none;
+      transition:border-color .2s;
+    }
+    .cta-input::placeholder { color:rgba(255,255,255,0.3); }
+    .cta-input:focus { border-color:var(--oranje); }
+
+    /* ── FOOTER ── */
+    footer {
+      background:#080808; color:rgba(255,255,255,0.45);
+      padding:clamp(48px,6vw,80px) var(--margin) clamp(24px,3vw,36px);
+      border-top:1px solid rgba(255,255,255,0.06);
+    }
+    .footer-top {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:clamp(2rem,4vw,4rem); padding-bottom:3rem; margin-bottom:2rem;
+      border-bottom:1px solid rgba(255,255,255,0.07);
+    }
+    .footer-logo { display:block; margin-bottom:1rem; }
+    .footer-logo img { height:30px; width:auto; }
+    .footer-brand p { font-size:.82rem; line-height:1.72; max-width:240px; }
+    .footer-col h4 { font-size:.68rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:1.2rem; }
+    .footer-col ul { display:flex; flex-direction:column; gap:.65rem; }
+    .footer-col a { font-size:.82rem; color:rgba(255,255,255,0.42); transition:color .2s; }
+    .footer-col a:hover { color:#fff; }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-bottom p { font-size:.74rem; }
+    .social-row { display:flex; gap:.7rem; }
+    .social-btn {
+      width:34px; height:34px; border-radius:50%;
+      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+      display:flex; align-items:center; justify-content:center;
+      font-size:.75rem; color:rgba(255,255,255,0.55); font-weight:600;
+      transition:background .2s, color .2s, border-color .2s;
+    }
+    .social-btn:hover { background:rgba(255,106,0,0.15); border-color:rgba(255,106,0,0.4); color:#fff; }
+
+    /* ── FADE-UP ── */
+    .fade-up { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+    .fade-up.visible { opacity:1; transform:none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:960px) {
+      .product-grid { grid-template-columns:1fr; }
+      .gallery-wrap { position:static; }
+      .features-grid { grid-template-columns:1fr; }
+      .related-grid { grid-template-columns:1fr 1fr; }
+      .footer-top { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:640px) {
+      .related-grid { grid-template-columns:1fr 1fr; }
+      .footer-top { grid-template-columns:1fr; }
+      .product-actions { flex-direction:column; }
+      .product-actions .btn-oranje, .product-actions .btn-ghost { flex:none; justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV (gevuld door navbar.js) ═══ -->
+<nav class="nav" id="nav"></nav>
+<script src="navbar.js"></script>
+
+<!-- ═══ BREADCRUMB HEADER ═══ -->
+<div class="product-hero">
+  <div class="product-hero-inner">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <a href="index.html#guardian">Producten</a>
+      <span class="sep">›</span>
+      <span class="current">LINK Guardian</span>
+    </nav>
+    <div class="breadcrumb-actions">
+      <button class="icon-btn" id="btn-fav" aria-label="Bewaar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Deel" id="btn-share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PRODUCT MAIN ═══ -->
+<div class="product-wrap">
+  <div class="product-grid">
+
+    <!-- ── GALLERY ── -->
+    <div class="gallery-wrap">
+      <div class="gallery-main" id="gallery-main">
+
+        <!-- Arrow navigation -->
+        <button class="gallery-arrow gallery-arrow-prev" id="gallery-prev" aria-label="Vorige">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="gallery-arrow gallery-arrow-next" id="gallery-next" aria-label="Volgende">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <!-- Slide 1: Puck close-up in sneeuw op rots -->
+        <div class="gallery-slide active" data-index="0">
+          <img src="Gemini_Generated_Image_2pxbhi2pxbhi2pxb.png" alt="LINK Guardian puck met sneeuwvlokken op een rotsblok, besneeuwde bergen op de achtergrond" loading="lazy" />
+        </div>
+
+        <!-- Slide 2: Puck bij gouden uur op alpiene rots -->
+        <div class="gallery-slide" data-index="1">
+          <img src="gemini puck Rots.png" alt="LINK Guardian puck op een rotsblok bij zonsondergang, bergdal op de achtergrond" loading="lazy" />
+        </div>
+
+        <!-- Slide 3: Model draagt LINK Guardian -->
+        <div class="gallery-slide" data-index="2">
+          <img src="Gemini puck model.png" alt="Skiër met helm draagt LINK Guardian puck op zijn jas in een sneeuwlandschap" loading="lazy" />
+        </div>
+
+        <!-- Slide 4: Puck bij mistig bergmeer -->
+        <div class="gallery-slide" data-index="3">
+          <img src="Link puck berg water.png" alt="LINK Guardian puck op een mosrots bij een mistig bergmeer bij ochtendlicht" loading="lazy" />
+        </div>
+
+
+      </div><!-- /#gallery-main -->
+
+      <!-- Thumbnails -->
+      <div class="gallery-thumbs" id="gallery-thumbs">
+        <div class="gallery-thumb active" data-target="0" title="Puck in sneeuw">
+          <img src="Gemini_Generated_Image_2pxbhi2pxbhi2pxb.png" alt="Puck in sneeuw" loading="lazy" />
+        </div>
+        <div class="gallery-thumb" data-target="1" title="Gouden uur rots">
+          <img src="gemini puck Rots.png" alt="Gouden uur rots" loading="lazy" />
+        </div>
+        <div class="gallery-thumb" data-target="2" title="Model met LINK">
+          <img src="Gemini puck model.png" alt="Model met LINK" loading="lazy" />
+        </div>
+        <div class="gallery-thumb" data-target="3" title="Bergmeer">
+          <img src="Link puck berg water.png" alt="Bergmeer" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gallery-footer">
+        <span class="gallery-counter" id="gallery-counter">1 / 4</span>
+        <button class="gallery-compare-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 9a9 9 0 0 0 9 9 9 9 0 0 0 9-9"/></svg>
+          Vergelijk varianten
+        </button>
+      </div>
+    </div><!-- /.gallery-wrap -->
+
+    <!-- ── PRODUCT INFO ── -->
+    <div class="product-info">
+      <div class="product-variant-badge">
+        <span class="badge-dot"></span>Variant 02 — Veiligheid
+      </div>
+
+      <h1 class="product-name">LINK Guardian</h1>
+      <p class="product-subtitle">Rust en veiligheid voor ouders, gidsen en off-piste avonturiers.</p>
+
+      <!-- Price -->
+      <div class="price-row">
+        <span class="price-main">€ 89</span>
+        <span class="price-original">€ 119</span>
+        <span class="price-early-badge">Vroegboeking</span>
+      </div>
+      <p class="price-note">+ gratis verzending &nbsp;·&nbsp; levertijd voorjaar 2026 &nbsp;·&nbsp; geen betaling nu</p>
+
+      <!-- Color selector -->
+      <div class="color-selector">
+        <span class="color-label">Kleur: <strong id="color-name">Antraciet</strong></span>
+        <div class="color-swatches">
+          <button class="color-swatch" style="background:linear-gradient(135deg,#6a1414,#3a0808)" data-name="Bordeaux" title="Bordeaux" aria-label="Bordeaux"></button>
+          <button class="color-swatch active" style="background:linear-gradient(135deg,#2e2e3c,#1a1a28)" data-name="Antraciet" title="Antraciet" aria-label="Antraciet"></button>
+          <button class="color-swatch" style="background:linear-gradient(135deg,#a0a0b0,#707080)" data-name="Titanium" title="Titanium" aria-label="Titanium"></button>
+        </div>
+      </div>
+
+      <!-- CTA buttons -->
+      <div class="product-actions">
+        <a href="index.html#aanmelden" class="btn-oranje">Reserveer nu →</a>
+        <button class="btn-ghost" onclick="document.getElementById('product-cta').scrollIntoView({behavior:'smooth'})">Stel een vraag</button>
+      </div>
+
+      <!-- Tags -->
+      <div class="product-tags">
+        <span class="product-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          IP67 Waterdicht
+        </span>
+        <span class="product-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="11" rx="2"/><path d="M18 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2"/></svg>
+          7 Dgn Batterij
+        </span>
+        <span class="product-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 7.76a6 6 0 0 0 0 8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          5 km LoRa Bereik
+        </span>
+        <span class="product-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Gezinnen &amp; Gidsen
+        </span>
+        <span class="product-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.56 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+          Geen 4G nodig
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div class="product-description">
+        <p>
+          De LINK Guardian is de puck voor iedereen die <em>verantwoordelijk</em> is voor anderen op de berg. Van ouders die hun kinderen vrij willen laten skiën, tot gidsen die een groep off-piste meenemen — de Guardian geeft rust zonder scherm en zonder bereik.
+          <a href="#product-features">Lees meer over de functies ↓</a>
+        </p>
+      </div>
+
+      <!-- Mini feature list -->
+      <ul class="product-feature-list">
+        <li class="product-feature-item">
+          <div class="pf-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" stroke-dasharray="1.5 2"/></svg>
+          </div>
+          <div class="pf-text">
+            <h4>Virtual Leash</h4>
+            <p>Stel een maximale afstand in. Wijkt iemand er te ver van af? Beide pucks trillen direct — geen app, geen scherm.</p>
+          </div>
+        </li>
+        <li class="product-feature-item">
+          <div class="pf-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l1.5 3.5 3.5.5-2.5 2.5.5 3.5L12 10.5l-3 1.5.5-3.5L7 6l3.5-.5z"/></svg>
+          </div>
+          <div class="pf-text">
+            <h4>Panic Signal (SOS)</h4>
+            <p>Houd 3 seconden ingedrukt. De hele groep krijgt direct trilsignalen en weet welke kant ze op moeten.</p>
+          </div>
+        </li>
+        <li class="product-feature-item">
+          <div class="pf-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l0 10M12 2l-4 4M12 2l4 4"/><circle cx="12" cy="17" r="5"/></svg>
+          </div>
+          <div class="pf-text">
+            <h4>Fog-Navigation</h4>
+            <p>Bij plotselinge mist geeft de puck voelbaar de richting terug naar het basisstation of de groep.</p>
+          </div>
+        </li>
+      </ul>
+
+      <hr class="product-divider" />
+
+      <!-- Seller / team -->
+      <div class="seller-row">
+        <div class="seller-left">
+          <div class="seller-avatar">LK</div>
+          <div>
+            <p class="seller-name">Team LINK</p>
+            <div class="seller-stars">
+              <span>★★★★★</span>
+              <span class="star-score">5.0 / 5</span>
+            </div>
+          </div>
+        </div>
+        <a href="index.html" class="seller-link">Alle producten →</a>
+      </div>
+
+    </div><!-- /.product-info -->
+  </div><!-- /.product-grid -->
+</div><!-- /.product-wrap -->
+
+<!-- ═══ SPECS STRIP ═══ -->
+<div class="specs-strip">
+  <div class="spec-item fade-up"><div class="spec-value">∅ 44mm</div><div class="spec-label">Diameter</div></div>
+  <div class="spec-item fade-up"><div class="spec-value">28g</div><div class="spec-label">Gewicht</div></div>
+  <div class="spec-item fade-up"><div class="spec-value">7 dgn</div><div class="spec-label">Batterijduur</div></div>
+  <div class="spec-item fade-up"><div class="spec-value">5 km</div><div class="spec-label">LoRa bereik</div></div>
+  <div class="spec-item fade-up"><div class="spec-value">IP67</div><div class="spec-label">Waterdicht</div></div>
+  <div class="spec-item fade-up"><div class="spec-value">−20°C</div><div class="spec-label">Min. temperatuur</div></div>
+</div>
+
+<!-- ═══ FEATURES DEEP-DIVE ═══ -->
+<section class="features-section" id="product-features">
+  <div class="section-header fade-up">
+    <div class="section-label">Functies</div>
+    <h2 class="section-title">Drie lagen<br/>van veiligheid.</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <div class="feature-number">01 — Preventie</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="5" stroke-dasharray="2 2"/></svg>
+      </div>
+      <h3>Virtual Leash</h3>
+      <p>Stel een maximale afstand in via de LINK-app — bijv. 50 meter voor kinderen. Wijkt je kind hier te ver van af? Dan trillen de pucks van jullie allebei direct. Geen appjes, geen scherm, geen vertraging.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-number">02 — Noodgeval</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 26 26"><path d="M13 3l1.8 4.5L19.5 8l-3.2 3 .7 4.5L13 13.5l-4 2 .7-4.5L6.5 8l4.7-.5z"/></svg>
+      </div>
+      <h3>Panic Signal (SOS)</h3>
+      <p>Houd de puck 3 seconden ingedrukt voor een SOS. Een intens trilpatroon gaat naar de complete groep. Elke puck wijst direct de weg naar de persoon in nood — ook zonder telefoonbereik of zicht.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-number">03 — Navigatie</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 26 26"><path d="M13 3v10M13 3l-4 5M13 3l4 5"/><circle cx="13" cy="19" r="4"/></svg>
+      </div>
+      <h3>Fog-Navigation</h3>
+      <p>Plotselinge mist op de berg? De puck fungeert als voelbaar kompas op basis van de laatste bekende locaties. Trilsignalen leiden je terug naar de groep of het basisstation — zonder te kijken.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RELATED PRODUCTS ═══ -->
+<section class="related-section">
+  <div class="section-header fade-up">
+    <div class="section-label" style="color:rgba(255,255,255,0.4);">Vergelijkbaar</div>
+    <h2 class="section-title">Misschien ook interessant.</h2>
+  </div>
+  <div class="related-grid">
+    <!-- LINK Flow -->
+    <div class="related-card fade-up">
+      <div class="related-card-img">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="rc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1830"/><stop offset="100%" stop-color="#0a0a12"/></linearGradient></defs>
+          <rect width="320" height="240" fill="url(#rc1)"/>
+          <path d="M0 180 L80 110 L140 140 L200 85 L260 120 L320 90 L320 240 L0 240Z" fill="rgba(30,35,50,0.7)"/>
+          <circle cx="120" cy="130" r="38" fill="#101015"/><circle cx="120" cy="130" r="36" stroke="#FF6A00" stroke-width="3" fill="none"/><circle cx="120" cy="130" r="16" fill="#1a1a25"/>
+          <circle cx="190" cy="150" r="28" fill="#101015"/><circle cx="190" cy="150" r="26" stroke="rgba(255,106,0,0.6)" stroke-width="2.5" fill="none"/><circle cx="190" cy="150" r="11" fill="#1a1a25"/>
+          <line x1="158" y1="136" x2="162" y2="146" stroke="rgba(255,106,0,0.4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="120" y="134" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat,Arial" font-weight="900" font-size="8" fill="rgba(255,255,255,0.45)" letter-spacing="1">LINK</text>
+        </svg>
+      </div>
+      <div class="related-card-body">
+        <div class="related-card-label">Variant 01</div>
+        <div class="related-card-name">LINK Flow</div>
+        <div class="related-card-price">Vanaf € 79 vroegboeking</div>
+      </div>
+    </div>
+    <!-- Guardian + Flow bundel -->
+    <div class="related-card fade-up">
+      <div class="related-card-img">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="240" fill="#0a0a0f"/>
+          <circle cx="130" cy="120" r="42" fill="#1a1a22"/><circle cx="130" cy="120" r="40" stroke="#FF6A00" stroke-width="4" fill="none"/><circle cx="130" cy="120" r="40" stroke="#FF6A00" stroke-width="12" fill="none" opacity="0.1"/><circle cx="130" cy="120" r="18" fill="#242430"/>
+          <circle cx="200" cy="130" r="35" fill="#3a0c0c"/><circle cx="200" cy="130" r="33" stroke="#FF6A00" stroke-width="3.5" fill="none"/><circle cx="200" cy="130" r="15" fill="#480e0e"/>
+          <text x="130" y="124" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat,Arial" font-weight="900" font-size="10" fill="rgba(255,255,255,0.45)" letter-spacing="1.5">LINK</text>
+          <text x="200" y="134" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat,Arial" font-weight="900" font-size="9" fill="rgba(255,255,255,0.4)" letter-spacing="1">LINK</text>
+          <rect x="88" y="195" width="144" height="22" rx="6" fill="rgba(255,106,0,0.12)" stroke="rgba(255,106,0,0.3)" stroke-width="1"/>
+          <text x="160" y="206" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat,Arial" font-size="9" fill="rgba(255,106,0,0.9)" font-weight="700">Samen € 155</text>
+        </svg>
+      </div>
+      <div class="related-card-body">
+        <div class="related-card-label">Bundel</div>
+        <div class="related-card-name">Flow + Guardian</div>
+        <div class="related-card-price">€ 155 samen (bespaar € 23)</div>
+      </div>
+    </div>
+    <!-- Magnetic mount accessoire -->
+    <div class="related-card fade-up">
+      <div class="related-card-img">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="240" fill="#111118"/>
+          <!-- Jas met clip -->
+          <path d="M80 60 Q160 40 240 60 L250 180 Q160 200 70 180 Z" fill="#1e2030" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <path d="M130 80 L190 80 L185 140 L135 140 Z" fill="#16182a"/>
+          <!-- LINK puck clip -->
+          <circle cx="160" cy="90" r="28" fill="#1a1a24"/><circle cx="160" cy="90" r="26" stroke="#FF6A00" stroke-width="2.5" fill="none"/>
+          <rect x="148" y="115" width="24" height="8" rx="4" fill="rgba(255,106,0,0.4)"/>
+          <rect x="151" y="120" width="18" height="16" rx="3" fill="rgba(255,255,255,0.1)"/>
+          <text x="160" y="94" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat,Arial" font-weight="900" font-size="9" fill="rgba(255,255,255,0.4)" letter-spacing="1">LINK</text>
+        </svg>
+      </div>
+      <div class="related-card-body">
+        <div class="related-card-label">Accessoire</div>
+        <div class="related-card-name">Jas-mountkit</div>
+        <div class="related-card-price">€ 12 (inbegrepen bij bundel)</div>
+      </div>
+    </div>
+    <!-- Ski helmet mount -->
+    <div class="related-card fade-up">
+      <div class="related-card-img">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="hg" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#2a2a40"/><stop offset="100%" stop-color="#0d0d14"/></radialGradient></defs>
+          <rect width="320" height="240" fill="url(#hg)"/>
+          <!-- Ski helmet silhouette -->
+          <ellipse cx="160" cy="135" rx="95" ry="72" fill="#1a1a2a"/>
+          <ellipse cx="160" cy="105" rx="85" ry="55" fill="#22223a"/>
+          <ellipse cx="160" cy="100" rx="80" ry="48" fill="#262640" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <!-- Visor -->
+          <path d="M75 138 Q160 155 245 138 L250 150 Q160 170 70 150 Z" fill="#0e0e20"/>
+          <!-- Puck on helmet -->
+          <circle cx="210" cy="90" r="22" fill="#242430"/><circle cx="210" cy="90" r="20.5" stroke="#FF6A00" stroke-width="2.5" fill="none"/><circle cx="210" cy="90" r="9" fill="#2e2e3e"/>
+          <text x="210" y="94" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat,Arial" font-weight="900" font-size="8" fill="rgba(255,255,255,0.4)" letter-spacing="1">LINK</text>
+        </svg>
+      </div>
+      <div class="related-card-body">
+        <div class="related-card-label">Accessoire</div>
+        <div class="related-card-name">Helm-mountkit</div>
+        <div class="related-card-price">€ 14 (inbegrepen bij bundel)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section" id="product-cta">
+  <div class="section-label" style="color:rgba(255,255,255,0.35);font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem;" class="fade-up">Vroegboeking</div>
+  <h2 class="fade-up">Klaar voor veilig<br/>skiën met jouw groep?</h2>
+  <p class="fade-up">Meld je aan voor de vroegboekerslijst. Je ontvangt als eerste toegang, een introductiekorting van 25% en een persoonlijke uitnodiging voor de bètalancering in voorjaar 2026.</p>
+  <div class="cta-form fade-up">
+    <input type="email" class="cta-input" placeholder="jouw@email.nl" />
+    <button class="btn-oranje" type="submit" style="flex:none;">Aanmelden →</button>
+  </div>
+  <p style="margin-top:1.2rem;font-size:.74rem;color:rgba(255,255,255,0.25);">Geen spam. Geen verplichtingen. Uitschrijven wanneer je wilt.</p>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="index.html"><img src="Brand_assets/logo LINK.png" alt="LINK" loading="lazy" /></a>
+      <p>LINK is een screenloze wearable voor wintersporters die verbonden willen blijven — zonder ooit hun telefoon te pakken.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="flow.html">Link Flow</a></li>
+        <li><a href="guardian.html">LINK Guardian</a></li>
+        <li><a href="index.html#hoe">Hoe het werkt</a></li>
+        <li><a href="#">Specificaties</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informatie</h4>
+      <ul>
+        <li><a href="#">Veiligheid</a></li>
+        <li><a href="#">LoRa Technologie</a></li>
+        <li><a href="#">Handleiding</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bedrijf</h4>
+      <ul>
+        <li><a href="#">Over LINK</a></li>
+        <li><a href="#">Pers &amp; media</a></li>
+        <li><a href="#">Privacybeleid</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Project LINK. Alle rechten voorbehouden.</p>
+    <div class="social-row">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">𝕏</a>
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Gallery ── */
+(function () {
+  var slides  = document.querySelectorAll('.gallery-slide');
+  var thumbs  = document.querySelectorAll('.gallery-thumb');
+  var counter = document.getElementById('gallery-counter');
+  var current = 0;
+  var total   = slides.length;
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    thumbs[current].classList.remove('active');
+    current = (idx + total) % total;
+    slides[current].classList.add('active');
+    thumbs[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + total;
+  }
+
+  document.getElementById('gallery-prev').addEventListener('click', function () { goTo(current - 1); });
+  document.getElementById('gallery-next').addEventListener('click', function () { goTo(current + 1); });
+
+  thumbs.forEach(function (thumb) {
+    thumb.addEventListener('click', function () { goTo(parseInt(thumb.dataset.target)); });
+  });
+
+  /* Touch swipe on main gallery */
+  var touchStartX = 0;
+  var mainGallery = document.getElementById('gallery-main');
+  mainGallery.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+  mainGallery.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+  }, { passive: true });
+
+  /* Keyboard (only when gallery is visible) */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft')  goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+})();
+
+/* ── Color selector ── */
+(function () {
+  var swatches  = document.querySelectorAll('.color-swatch');
+  var colorName = document.getElementById('color-name');
+  swatches.forEach(function (swatch) {
+    swatch.addEventListener('click', function () {
+      swatches.forEach(function (s) { s.classList.remove('active'); });
+      swatch.classList.add('active');
+      colorName.textContent = swatch.dataset.name;
+    });
+  });
+})();
+
+/* ── Favourite toggle ── */
+(function () {
+  var btn = document.getElementById('btn-fav');
+  if (btn) btn.addEventListener('click', function () { btn.classList.toggle('active'); });
+})();
+
+/* ── Share ── */
+(function () {
+  var btn = document.getElementById('btn-share');
+  if (btn) btn.addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: 'LINK Guardian', url: location.href });
+    } else {
+      navigator.clipboard && navigator.clipboard.writeText(location.href);
+    }
+  });
+})();
+
+/* ── Fade-up on scroll ── */
+(function () {
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(function (el, i) {
+    el.style.transitionDelay = (i % 5) * 0.07 + 's';
+    observer.observe(el);
+  });
+})();
+
+/* ── Navbar shadow ── */
+(function () {
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.style.boxShadow = window.scrollY > 30 ? '0 2px 30px rgba(0,0,0,0.55)' : 'none';
+  });
+})();
+</script>
+
+</body>
+</html>

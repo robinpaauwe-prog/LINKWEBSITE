@@ -1,0 +1,2018 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINK — Nooit meer je handschoenen uit voor je telefoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    a, abbr, article, b, blockquote, body, canvas, caption, center, code, div, em,
+    figure, footer, form, h1, h2, h3, h4, h5, h6, header, html, i, iframe, img,
+    label, li, menu, nav, ol, output, p, pre, section, small, span, strong, table,
+    tbody, td, th, thead, time, tr, ul, var, video {
+      border: 0; font-size: 100%; margin: 0; padding: 0; vertical-align: baseline;
+    }
+    body, html { min-height: 100%; width: 100%; -webkit-overflow-scrolling: touch; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    ul { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* smooth-scroll disabled on html so the expansion JS controls position exactly */
+    html { scroll-behavior: auto; }
+
+    ::selection { background: #FF6A00; color: #fff; }
+
+    :root {
+      --zwart: #0D0D0D;
+      --zwart-mid: #1A1A1A;
+      --zwart-opp: #242424;
+      --oranje: #FF6A00;
+      --oranje-dark: #E05800;
+      --oranje-glow: rgba(255,106,0,0.18);
+      --wit: #FEFEFE;
+      --sneeuw: #F4F6F8;
+      --grijs: #8B9AAB;
+      --grijs-mid: #5A6A7A;
+      --grijs-licht: #EEF1F4;
+      --font: 'Montserrat', Arial, sans-serif;
+      --font-mono: 'Roboto Mono', 'Courier New', monospace;
+      --margin: clamp(20px, 6vw, 96px);
+    }
+
+    body {
+      font-family: var(--font);
+      font-weight: 400;
+      color: var(--zwart);
+      line-height: 1;
+      overflow-x: hidden;
+      background: var(--zwart);
+    }
+
+    /* ─── TUBELIGHT NAVBAR ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--margin) 0 20px;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: box-shadow 0.3s;
+    }
+    .nav-logo img { height: 36px; width: auto; }
+
+    /* Tubelight pill — centered absolutely */
+    .tl-pill {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 4px;
+      gap: 0;
+      overflow: visible;
+    }
+
+    /* Each nav item */
+    .tl-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 100px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.48);
+      text-decoration: none;
+      transition: color 0.2s;
+      cursor: pointer;
+      z-index: 1;
+      white-space: nowrap;
+      font-family: var(--font);
+      letter-spacing: 0.01em;
+    }
+    .tl-item:hover { color: rgba(255,255,255,0.88); }
+    .tl-item.active { color: #fff; }
+
+    /* SVG icon inside each item */
+    .tl-icon {
+      width: 15px; height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .tl-label { display: none; }
+
+    /* Sliding active indicator */
+    #tl-indicator {
+      position: absolute;
+      top: 4px;
+      height: calc(100% - 8px);
+      background: rgba(255,106,0,0.10);
+      border: 1px solid rgba(255,106,0,0.20);
+      border-radius: 100px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Lamp bar — orange strip poking above the pill */
+    .tl-lamp-bar {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 3px;
+      background: var(--oranje);
+      border-radius: 0 0 3px 3px;
+    }
+
+    /* Radial glow behind the lamp */
+    .tl-lamp-glow {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 20px;
+      background: radial-gradient(ellipse 55% 90% at 50% 0%, rgba(255,106,0,0.52), transparent);
+      pointer-events: none;
+    }
+    /* Inner bright spot */
+    .tl-lamp-glow::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 10px;
+      background: radial-gradient(ellipse at center, rgba(255,106,0,0.4), transparent);
+      filter: blur(3px);
+    }
+
+    /* CTA button */
+    .nav-cta {
+      background: var(--oranje);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s;
+      font-family: var(--font);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--oranje-dark); transform: translateY(-1px); }
+
+    /* Desktop ≥860px: show text labels */
+    @media (min-width: 860px) { .tl-label { display: inline; } }
+
+    /* Tablet: smaller padding */
+    @media (max-width: 860px) { .tl-item { padding: 0.42rem 0.72rem; } }
+
+    /* ═══════════════════════════════════════
+       SCROLL EXPANSION HERO
+    ═══════════════════════════════════════ */
+    .seh-wrap { overflow-x: hidden; }
+
+    .seh-section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      background: var(--zwart);
+    }
+
+    /* Background image (fades out) */
+    #seh-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      height: 100%;
+      will-change: opacity;
+    }
+    #seh-bg img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: grayscale(100%);
+    }
+    #seh-bg-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.28);
+    }
+
+    /* Inner scroll container */
+    .seh-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Viewport-height centered zone */
+    .seh-viewport {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ── Expanding media frame ── */
+    #seh-media {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px;
+      height: 400px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 70px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,106,0,0.15);
+    }
+    #seh-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      image-rendering: auto;
+    }
+    #seh-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    /* Sub-labels inside media (below the frame edge, slide apart) */
+    .seh-sublabels {
+      position: absolute;
+      bottom: -82px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+      will-change: transform;
+    }
+    #seh-lbl-a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      border: 1px solid rgba(255,106,0,0.32);
+      border-radius: 100px;
+      padding: 5px 14px;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    #seh-lbl-a-dot {
+      width: 5px; height: 5px;
+      background: var(--oranje);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+    #seh-lbl-b {
+      font-family: var(--font);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.58);
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    /* ── Split headline (slides apart) ── */
+    .seh-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+      padding: 0 24px;
+    }
+    .seh-ttl {
+      font-family: var(--font);
+      font-size: clamp(2.4rem, 5.5vw, 5.5rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.55);
+      will-change: transform;
+    }
+    #seh-ttl-right { text-align: center; }
+
+    /* ── Revealed content (fades in when fully expanded) ── */
+    .seh-revealed {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.72s ease;
+      width: 100%;
+      padding: 56px var(--margin) 80px;
+      background: var(--zwart);
+    }
+
+    /* Hero buttons (reused in revealed area) */
+    .btn-oranje {
+      background: var(--oranje);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.95rem 2.2rem;
+      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      font-family: var(--font);
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-oranje:hover { background: var(--oranje-dark); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(255,106,0,0.4); }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.95rem 2.2rem;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      font-family: var(--font);
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); color: #fff; }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      border: 1px solid rgba(255,106,0,0.35);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+    }
+    .hero-label-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--oranje);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    /* ─── INTRO STRIP ─── */
+    .intro-strip {
+      background: var(--zwart-mid);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: clamp(24px, 3vw, 40px) var(--margin);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 6rem);
+      flex-wrap: wrap;
+    }
+    .intro-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .intro-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,106,0,0.12);
+      border: 1px solid rgba(255,106,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .intro-icon svg { width: 18px; height: 18px; }
+
+    /* ─── SECTION BASE ─── */
+    .section-licht  { background: var(--wit);   padding: clamp(72px, 10vw, 140px) var(--margin); }
+    .section-donker { background: var(--zwart); padding: clamp(72px, 10vw, 140px) var(--margin); }
+    .section-grijs  { background: var(--sneeuw); padding: clamp(72px, 10vw, 140px) var(--margin); }
+
+    .section-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--oranje); margin-bottom: 1rem;
+    }
+    .section-label-wit {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); margin-bottom: 1rem;
+    }
+    h2.groot { font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; }
+    h2.groot.wit { color: #fff; }
+    h2.groot.donker { color: var(--zwart); }
+
+    .body-tekst { font-size: clamp(0.9rem, 1.3vw, 1.05rem); line-height: 1.78; }
+    .body-tekst.grijs { color: var(--grijs-mid); }
+    .body-tekst.licht { color: rgba(255,255,255,0.58); }
+
+    .text-link {
+      color: var(--oranje); font-weight: 600; font-size: 0.88rem;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      border-bottom: 1.5px solid var(--oranje); padding-bottom: 2px; transition: opacity 0.2s;
+    }
+    .text-link:hover { opacity: 0.72; }
+
+    /* ─── HOE HET WERKT ─── */
+    .hoe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); margin-top: 4rem; }
+    .hoe-kaart {
+      background: var(--zwart-mid);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .hoe-kaart:hover { border-color: rgba(255,106,0,0.35); transform: translateY(-4px); }
+    .hoe-nummer { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; color: var(--oranje); text-transform: uppercase; margin-bottom: 1.5rem; font-family: var(--font-mono); }
+    .hoe-icoon { width: 56px; height: 56px; border-radius: 14px; background: rgba(255,106,0,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+    .hoe-icoon svg { width: 26px; height: 26px; }
+    .hoe-kaart h3 { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 0.8rem; letter-spacing: -0.01em; }
+    .hoe-kaart p { font-size: 0.88rem; line-height: 1.72; color: rgba(255,255,255,0.52); }
+
+    /* ─── SPLIT SECTIONS ─── */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .split-tekst { padding: clamp(60px, 8vw, 110px) var(--margin); display: flex; flex-direction: column; justify-content: center; }
+    .split-visueel { display: flex; align-items: center; justify-content: center; min-height: 480px; overflow: hidden; }
+
+    /* Feature list */
+    .feature-list { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 2.4rem; }
+    .feature-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .feature-dot {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--oranje);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 14px rgba(255,106,0,0.5); margin-top: 1px;
+    }
+    .feature-dot svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-dot-licht { background: var(--zwart); box-shadow: 0 0 14px rgba(0,0,0,0.12); }
+    .feature-dot-licht svg { stroke: var(--oranje); }
+    .feature-tekst h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .feature-tekst h4.wit { color: #fff; }
+    .feature-tekst h4.donker { color: var(--zwart); }
+    .feature-tekst p { font-size: 0.84rem; line-height: 1.65; }
+    .feature-tekst p.licht { color: rgba(255,255,255,0.52); }
+    .feature-tekst p.grijs { color: var(--grijs-mid); }
+
+    .variant-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border-radius: 100px; padding: 0.4rem 1rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .variant-badge.donker { background: rgba(255,106,0,0.12); border: 1px solid rgba(255,106,0,0.3); color: var(--oranje); }
+    .variant-badge.licht  { background: rgba(13,13,13,0.08); border: 1px solid rgba(13,13,13,0.15); color: var(--zwart); }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--oranje);
+      padding: clamp(2.5rem, 4vw, 4.5rem) var(--margin);
+      display: flex; justify-content: center; gap: clamp(2rem, 6vw, 7rem); flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 900; color: #fff; line-height: 1; margin-bottom: 0.4rem; letter-spacing: -0.03em; }
+    .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; }
+
+    /* ─── USE CASES ─── */
+    .use-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; gap: 1.5rem; }
+    .use-kaart {
+      border-radius: 20px; overflow: hidden;
+      background: var(--zwart-mid); border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .use-kaart:hover { border-color: rgba(255,106,0,0.3); transform: translateY(-4px); }
+    .use-kaart-img { aspect-ratio: 4/3; overflow: hidden; }
+    .use-kaart-img svg, .use-kaart-img img { width: 100%; height: 100%; display: block; transition: transform 0.5s ease; object-fit: cover; }
+    .use-kaart:hover .use-kaart-img svg, .use-kaart:hover .use-kaart-img img { transform: scale(1.04); }
+    .use-kaart-body { padding: 1.5rem 1.5rem 1.8rem; }
+    .use-kaart-body h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.45rem; }
+    .use-kaart-body p { font-size: 0.82rem; line-height: 1.6; color: rgba(255,255,255,0.5); }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--zwart-mid);
+      padding: clamp(72px, 10vw, 130px) var(--margin);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .cta-section h2 { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 900; color: #fff; margin-bottom: 1.2rem; letter-spacing: -0.03em; }
+    .cta-section p  { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.72; max-width: 500px; margin: 0 auto 3rem; }
+    .cta-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; max-width: 460px; margin: 0 auto; }
+    .cta-input {
+      flex: 1; min-width: 200px;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 100px; padding: 0.9rem 1.4rem;
+      color: #fff; font-family: var(--font); font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .cta-input::placeholder { color: rgba(255,255,255,0.35); }
+    .cta-input:focus { border-color: var(--oranje); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080808;
+      color: rgba(255,255,255,0.45);
+      padding: clamp(48px, 6vw, 80px) var(--margin) clamp(24px, 3vw, 36px);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      padding-bottom: 3rem; margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-logo { display: block; margin-bottom: 1rem; }
+    .footer-logo img { height: 30px; width: auto; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.72; max-width: 240px; }
+    .footer-col h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 1.2rem; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a { font-size: 0.82rem; color: rgba(255,255,255,0.42); transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.74rem; }
+    .social-row { display: flex; gap: 0.7rem; }
+    .social-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: rgba(255,255,255,0.55); font-weight: 600;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .social-btn:hover { background: rgba(255,106,0,0.15); border-color: rgba(255,106,0,0.4); color: #fff; }
+
+    /* ─── FADE-UP ─── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .split { grid-template-columns: 1fr; }
+      .split-visueel { order: -1; min-height: 300px; }
+      .hoe-grid { grid-template-columns: 1fr; }
+      .use-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .seh-ttl { font-size: clamp(1.9rem, 8vw, 3.5rem); }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 0 1rem; }
+      .tl-item { padding: 0.42rem 0.6rem; }
+      .nav-cta { display: none; }
+      .use-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .intro-strip { gap: 1.5rem; justify-content: flex-start; flex-direction: column; }
+    }
+
+    /* ─── REVIEWS / TESTIMONIALS ─── */
+    .ts-wrap { position: relative; max-width: 680px; margin: 0 auto; }
+    .ts-stack {
+      position: relative;
+      height: 400px;
+    }
+    @media (max-width: 640px) { .ts-stack { height: 520px; } }
+    .ts-card {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 20px;
+      padding: 1.6rem 1.8rem;
+      cursor: grab;
+      user-select: none;
+      will-change: transform, opacity;
+      transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;
+    }
+    .ts-card.ts-dragging { cursor: grabbing; transition: none !important; }
+    .ts-card-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+    .ts-avatar {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font); font-size: 0.85rem; font-weight: 700; color: #fff;
+    }
+    .ts-name { font-size: 1rem; font-weight: 600; color: #fff; line-height: 1.2; }
+    .ts-role { font-size: 0.78rem; color: rgba(255,255,255,.48); margin-top: 0.2rem; }
+    .ts-quote { font-size: 0.94rem; line-height: 1.72; color: rgba(255,255,255,.82); margin-bottom: 1.1rem; }
+    .ts-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,.08); padding-top: 0.9rem;
+      gap: 0.6rem; flex-wrap: wrap;
+    }
+    .ts-tags { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .ts-tag { font-size: 0.65rem; font-weight: 600; padding: 0.22rem 0.6rem; border-radius: 5px; }
+    .ts-tag-feat { background: rgba(255,106,0,.15); color: var(--oranje); border: 1px solid rgba(255,106,0,.25); }
+    .ts-tag-def  { background: rgba(255,255,255,.06); color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.1); }
+    .ts-stats { display: flex; gap: 0.9rem; align-items: center; flex-shrink: 0; }
+    .ts-stat { display: flex; align-items: center; gap: 0.3rem; font-size: 0.70rem; color: rgba(255,255,255,.38); }
+    .ts-stat svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .ts-dots {
+      display: flex; gap: 0.42rem; justify-content: center; margin-top: 1.5rem;
+    }
+    .ts-dot {
+      height: 6px; width: 6px; border-radius: 3px;
+      background: rgba(255,255,255,.2); border: none; cursor: pointer; padding: 0;
+      transition: background .2s, width .25s;
+    }
+    .ts-dot.active { background: var(--oranje); width: 22px; }
+    .ts-nav { display: flex; gap: 0.65rem; justify-content: center; margin-top: 1rem; }
+    .ts-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.65); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s;
+    }
+    .ts-btn:hover { background: rgba(255,106,0,.15); border-color: rgba(255,106,0,.35); color: #fff; }
+    .ts-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── PRODUCT SPLIT SECTIE ─── */
+    .product-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      background: #000;
+    }
+    .ps-img {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+    }
+    .ps-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .ps-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right,  transparent 45%, #000 100%),
+        linear-gradient(to bottom, #000 0%, transparent 25%),
+        linear-gradient(to top,    #000 0%, transparent 25%);
+    }
+    .ps-text {
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(3.5rem, 6vw, 6rem) clamp(2.5rem, 5vw, 5rem);
+    }
+    .ps-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      margin-bottom: 1.4rem;
+    }
+    .ps-title {
+      font-size: clamp(1.9rem, 2.8vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 1.4rem;
+    }
+    .ps-desc {
+      font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+      color: rgba(255,255,255,0.55);
+      line-height: 1.75;
+      margin-bottom: 2.2rem;
+      max-width: 44ch;
+    }
+    .ps-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2.8rem;
+      padding: 0;
+    }
+    .ps-spec {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+    }
+    .ps-bullet {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--oranje);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(255,106,0,0.5);
+    }
+    @media (max-width: 860px) {
+      .product-split { grid-template-columns: 1fr; }
+      .ps-img { min-height: 52vw; max-height: 480px; }
+      .ps-title { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    }
+
+    /* ─── TEXT SCROLL ANIMATION ─── */
+    .tsa-wrap {
+      position: relative;
+      height: 200vh;
+      background: #000;
+    }
+    .tsa-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    .tsa-inner {
+      text-align: center;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      max-width: 94vw;
+      will-change: transform, opacity;
+    }
+    .tsa-line {
+      display: block;
+      font-family: var(--font);
+      font-weight: 900;
+      font-size: clamp(3rem, 8.5vw, 8.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #fff;
+    }
+    .tsa-dot { color: #FF6A00; }
+
+    /* ─── TWEE VARIANTEN TUSSENSECTIE ─── */
+    .variant-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+      max-width: 1200px;
+      margin: 3.5rem auto 0;
+    }
+    .vk {
+      background: var(--zwart-mid);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: clamp(2rem, 3vw, 2.8rem);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .vk::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--oranje);
+      border-radius: 20px 20px 0 0;
+    }
+    .vk:hover { border-color: rgba(255,106,0,0.38); transform: translateY(-5px); }
+    .vk-nr {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      margin-bottom: 1.4rem;
+    }
+    .vk-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: rgba(255,106,0,0.1);
+      border: 1px solid rgba(255,106,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.4rem;
+    }
+    .vk-icon svg { width: 24px; height: 24px; }
+    .vk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      background: rgba(255,106,0,0.1);
+      border: 1px solid rgba(255,106,0,0.25);
+      border-radius: 100px;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .vk h3 {
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .vk p {
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.52);
+      margin-bottom: 1.6rem;
+    }
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--oranje);
+      border-bottom: 1.5px solid rgba(255,106,0,0.35);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .vk-link:hover { opacity: 0.7; }
+    @media (max-width: 640px) {
+      .variant-split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV (gevuld door navbar.js) ═══ -->
+<nav class="nav" id="nav"></nav>
+<script src="navbar.js"></script>
+
+
+<!-- ═══════════════════════════════════════
+     SCROLL EXPANSION HERO
+     Ports the ScrollExpandMedia React component
+     to vanilla JS — same logic, zero dependencies.
+═══════════════════════════════════════ -->
+<div class="seh-wrap">
+  <section class="seh-section">
+    <div class="seh-inner">
+
+      <!-- Background panorama (opacity fades 1→0 as user scrolls) -->
+      <div id="seh-bg">
+        <img
+          src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=1920&auto=format&fit=crop"
+          alt="Sneeuwbergen panorama"
+          loading="eager"
+        />
+        <div id="seh-bg-dim"></div>
+      </div>
+
+      <!-- ── Viewport-height centred zone ── -->
+      <div class="seh-viewport">
+
+        <!-- EXPANDING MEDIA FRAME -->
+        <div id="seh-media">
+          <img
+            src="Aestethic ski foto 1.jpg"
+            alt="Skiën in de bergen" loading="lazy"
+          />
+          <div id="seh-media-overlay"></div>
+
+          <!-- Sub-labels: slide apart as media expands -->
+          <div class="seh-sublabels">
+            <span id="seh-lbl-a">
+              <span id="seh-lbl-a-dot"></span>
+              Wearable voor wintersport
+            </span>
+            <span id="seh-lbl-b">Scroll om te ontdekken ↓</span>
+          </div>
+        </div>
+
+        <!-- SPLIT HEADLINE (one line slides left, other slides right) -->
+        <div class="seh-title-wrap">
+          <h1 id="seh-ttl-left"  class="seh-ttl">Nooit meer je</h1>
+          <h1 id="seh-ttl-right" class="seh-ttl">handschoenen uit.</h1>
+        </div>
+
+      </div><!-- /.seh-viewport -->
+
+      <!-- REVEALED CONTENT: fades in when media is fully expanded -->
+      <div id="seh-revealed" class="seh-revealed">
+        <div style="max-width:520px;">
+          <div class="hero-label" style="margin-bottom:1.5rem;">
+            <span class="hero-label-dot"></span>
+            LINK — Wearable voor wintersport
+          </div>
+          <p style="font-size:clamp(0.95rem,1.4vw,1.1rem);color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:2.2rem;">
+            LINK is een schermloze puck — zo groot als een Oreo-koekje — die je aan je jas, helm of rugzak klikt. Een onzichtbaar digitaal touw dat jou en je groep verbindt op de piste, zonder bereik, bij elke weersomstandigheid.
+          </p>
+          <div class="hero-actions">
+            <a href="#aanmelden" class="btn-oranje">Meld je aan voor vroegboeking ↗</a>
+            <a href="#hoe" class="btn-ghost">Hoe werkt het?</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.seh-inner -->
+  </section>
+</div><!-- /.seh-wrap -->
+
+<!-- ═══ TEXT SCROLL ANIMATION ═══ -->
+<section class="tsa-wrap" id="tsa-wrap">
+  <div class="tsa-sticky">
+    <div class="tsa-inner" id="tsa-inner">
+      <span class="tsa-line">Nooit meer iemand</span>
+      <span class="tsa-line">kwijt op de piste<span class="tsa-dot">.</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCT SPLIT SECTIE ═══ -->
+<section class="product-split">
+  <!-- Links: productfoto -->
+  <div class="ps-img">
+    <img
+      src="export-guardian/gemini puck Rots.png"
+      alt="LINK puck op rots bij zonsondergang"
+      loading="lazy"
+    />
+  </div>
+
+  <!-- Rechts: tekst & specs -->
+  <div class="ps-text">
+    <div class="ps-label">Het apparaat</div>
+    <h2 class="ps-title">Zo groot als een Oreo-koekje.<br/>Zo slim als een gids.</h2>
+    <p class="ps-desc">Waterdicht, schokbestendig en ontworpen voor de zwaarste wintersportomstandigheden.</p>
+    <ul class="ps-specs">
+      <li class="ps-spec"><span class="ps-bullet"></span>IP67 waterdicht</li>
+      <li class="ps-spec"><span class="ps-bullet"></span>Magnetisch kliksysteem</li>
+      <li class="ps-spec"><span class="ps-bullet"></span>Werkt bij -20°C</li>
+      <li class="ps-spec"><span class="ps-bullet"></span>44mm, 28 gram</li>
+    </ul>
+    <a href="#aanmelden" class="btn-oranje" style="display:inline-flex;align-items:center;gap:.5rem;">Reserveer jouw LINK →</a>
+  </div>
+</section>
+
+<!-- ═══ INTRO STRIP ═══ -->
+<div class="intro-strip">
+  <div class="intro-item fade-up">
+    <div class="intro-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a13 13 0 0 0 0 17M20.5 3.5a13 13 0 0 1 0 17"/>
+      </svg>
+    </div>
+    Geen 4G nodig — werkt overal
+  </div>
+  <div class="intro-item fade-up">
+    <div class="intro-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    Scherm­loos — geen afleiding
+  </div>
+  <div class="intro-item fade-up">
+    <div class="intro-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+    </div>
+    1 week batterij op één lading
+  </div>
+  <div class="intro-item fade-up">
+    <div class="intro-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+    </div>
+    3–5 km bereik in dode zones
+  </div>
+</div>
+
+<!-- ═══ HOE HET WERKT ═══ -->
+<section class="section-donker" id="hoe">
+  <div style="max-width: 640px; margin-bottom: 0;">
+    <div class="section-label-wit fade-up">HOE HET WERKT</div>
+    <h2 class="groot wit fade-up" style="margin-bottom: 1.2rem;">Geen scherm. Alleen gevoel.</h2>
+    <p class="body-tekst licht fade-up">LINK vervangt visuele navigatie door voelbare trilsignalen. Je puck is je kompas — zonder ooit je ogen van de piste te hoeven halen.</p>
+  </div>
+  <div class="hoe-grid">
+    <div class="hoe-kaart fade-up">
+      <div class="hoe-nummer">01 — Haptisch</div>
+      <div class="hoe-icoon">
+        <svg viewBox="0 0 26 26" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="13" cy="13" r="4"/>
+          <path d="M13 3a10 10 0 0 1 0 20"/><path d="M13 7a6 6 0 0 1 0 12"/>
+          <path d="M3 13a10 10 0 0 0 10 10"/><path d="M7 13a6 6 0 0 0 6 6"/>
+        </svg>
+      </div>
+      <h3>Voelbare navigatie</h3>
+      <p>Een ring van motoren in de puck trilt aan de kant waar je naartoe moet. Langzaam = ver weg. Snel en intens = vlakbij. Je lichaam begrijpt het direct — zonder nadenken.</p>
+    </div>
+    <div class="hoe-kaart fade-up">
+      <div class="hoe-nummer">02 — LoRa Mesh</div>
+      <div class="hoe-icoon">
+        <svg viewBox="0 0 26 26" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="13" cy="13" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="22" cy="6" r="2"/>
+          <circle cx="4" cy="20" r="2"/><circle cx="22" cy="20" r="2"/>
+          <line x1="13" y1="10" x2="5.5" y2="7.3"/><line x1="13" y1="10" x2="20.5" y2="7.3"/>
+          <line x1="13" y1="16" x2="5.5" y2="18.7"/><line x1="13" y1="16" x2="20.5" y2="18.7"/>
+        </svg>
+      </div>
+      <h3>Geen telefoonsignaal nodig</h3>
+      <p>LINK gebruikt LoRa Mesh-technologie. De pucks vormen onderling een netwerk met een bereik van 3 tot 5 kilometer — ook in de meest afgelegen bergdalen en dode zones.</p>
+    </div>
+    <div class="hoe-kaart fade-up">
+      <div class="hoe-nummer">03 — Batterij</div>
+      <div class="hoe-icoon">
+        <svg viewBox="0 0 26 26" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="8" width="18" height="10" rx="2"/>
+          <path d="M20 11h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2"/>
+          <line x1="6" y1="13" x2="14" y2="13" stroke-width="2.5"/>
+          <path d="M10 10v6" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Heel de week mee</h3>
+      <p>Geen energieslurpend scherm betekent een batterijduur van een volledige week op één lading. Op zondag opladen — de rest van je skivakantie hoef je er niet meer aan te denken.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="section-donker" id="reviews">
+  <div style="max-width:800px;margin:0 auto;">
+    <div class="section-label-wit fade-up">Ervaringen</div>
+    <h2 class="groot wit fade-up" style="margin-bottom:.8rem;">Wat skiërs zeggen</h2>
+    <p class="body-tekst licht fade-up" style="margin-bottom:3.5rem;">Van gezinnen tot off-piste avonturiers — iedereen vindt zijn manier met LINK.</p>
+    <div class="ts-wrap fade-up">
+      <div class="ts-stack" id="ts-stack"></div>
+      <div class="ts-dots" id="ts-dots"></div>
+      <div class="ts-nav">
+        <button class="ts-btn" id="ts-prev" aria-label="Vorige">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="ts-btn" id="ts-next" aria-label="Volgende">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DE PUCK ═══ -->
+<section class="section-licht">
+  <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem,6vw,8rem); align-items: center;">
+    <div class="fade-up">
+      <div class="section-label">Het apparaat</div>
+      <h2 class="groot donker" style="margin-bottom: 1.4rem;">Zo groot als een Oreo-koekje.<br/>Zo slim als een gids.</h2>
+      <p class="body-tekst grijs" style="margin-bottom: 1.6rem;">
+        Waterdicht, schokbestendig en ontworpen voor de zwaarste wintersportomstandigheden. Je klikt hem met één beweging op je jas, helm of rugzak. Daarna vergeet je dat hij er is — totdat je hem nodig hebt.
+      </p>
+      <ul style="display:flex; flex-direction:column; gap:0.8rem; margin-bottom:2.2rem;">
+        <li style="display:flex; align-items:center; gap:0.7rem; font-size:0.9rem; color:var(--grijs-mid); font-weight:500;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--oranje);flex-shrink:0;"></span>
+          IP67 waterdicht — werkt ook in sneeuw en regen
+        </li>
+        <li style="display:flex; align-items:center; gap:0.7rem; font-size:0.9rem; color:var(--grijs-mid); font-weight:500;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--oranje);flex-shrink:0;"></span>
+          Magnetisch kliksysteem — past op elke jas of helm
+        </li>
+        <li style="display:flex; align-items:center; gap:0.7rem; font-size:0.9rem; color:var(--grijs-mid); font-weight:500;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--oranje);flex-shrink:0;"></span>
+          Werkt bij -20°C en lager
+        </li>
+        <li style="display:flex; align-items:center; gap:0.7rem; font-size:0.9rem; color:var(--grijs-mid); font-weight:500;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--oranje);flex-shrink:0;"></span>
+          Diameter 44mm, gewicht 28 gram
+        </li>
+      </ul>
+      <a href="#aanmelden" class="btn-oranje" style="display:inline-flex;">Reserveer jouw LINK →</a>
+    </div>
+    <div class="fade-up" style="display:flex; align-items:center; justify-content:center;">
+      <svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="170" cy="178" rx="130" ry="130" fill="rgba(0,0,0,0.08)"/>
+        <circle cx="170" cy="170" r="126" fill="#101015"/>
+        <circle cx="170" cy="170" r="124" stroke="rgba(255,255,255,0.05)" stroke-width="1" fill="none"/>
+        <circle cx="170" cy="170" r="115" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" fill="none"/>
+        <circle cx="170" cy="170" r="100" stroke="rgba(255,255,255,0.03)" stroke-width="1" fill="none"/>
+        <circle cx="170" cy="170" r="118" stroke="#FF6A00" stroke-width="6" fill="none" opacity="0.95"/>
+        <circle cx="170" cy="170" r="118" stroke="#FF6A00" stroke-width="18" fill="none" opacity="0.1"/>
+        <circle cx="170" cy="52"  r="5" fill="#FF6A00" opacity="0.9"/>
+        <circle cx="254" cy="86"  r="5" fill="#FF6A00" opacity="0.6"/>
+        <circle cx="288" cy="170" r="5" fill="#FF6A00" opacity="0.5"/>
+        <circle cx="254" cy="254" r="5" fill="#FF6A00" opacity="0.4"/>
+        <circle cx="170" cy="288" r="5" fill="#FF6A00" opacity="0.35"/>
+        <circle cx="86"  cy="254" r="5" fill="#FF6A00" opacity="0.4"/>
+        <circle cx="52"  cy="170" r="5" fill="#FF6A00" opacity="0.5"/>
+        <circle cx="86"  cy="86"  r="5" fill="#FF6A00" opacity="0.65"/>
+        <circle cx="170" cy="170" r="62" fill="#18181f"/>
+        <circle cx="170" cy="170" r="60" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none"/>
+        <circle cx="170" cy="170" r="36" fill="#222230"/>
+        <circle cx="170" cy="170" r="34" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none"/>
+        <circle cx="170" cy="170" r="22" fill="#2a2a3a"/>
+        <text x="170" y="175" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="16" fill="rgba(255,255,255,0.6)" letter-spacing="3">LINK</text>
+        <ellipse cx="148" cy="130" rx="36" ry="20" fill="rgba(255,255,255,0.04)" transform="rotate(-30 148 130)"/>
+        <line x1="40" y1="170" x2="296" y2="170" stroke="rgba(255,106,0,0.2)" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="168" y="40" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="10" fill="rgba(255,106,0,0.55)" font-weight="500">∅ 44mm</text>
+        <line x1="170" y1="44" x2="170" y2="52" stroke="rgba(255,106,0,0.3)" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TWEE VARIANTEN TUSSENSECTIE ═══ -->
+<section style="background:var(--zwart);padding:clamp(72px,10vw,130px) var(--margin);border-top:1px solid rgba(255,255,255,0.06);">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <div class="section-label-wit fade-up">Onze producten</div>
+    <h2 class="groot wit fade-up" style="margin-bottom:1rem;">Twee varianten. Één missie.</h2>
+    <p class="fade-up" style="font-size:clamp(0.9rem,1.3vw,1.05rem);color:rgba(255,255,255,0.5);line-height:1.72;max-width:460px;margin:0 auto;">
+      Wij hebben LINK ontwikkeld in twee varianten, elk ontworpen voor een specifieke skiër.
+    </p>
+  </div>
+  <div class="variant-split">
+    <!-- LINK Guardian -->
+    <div class="vk fade-up">
+      <div class="vk-nr">01 — Veiligheid</div>
+      <div class="vk-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <span class="vk-badge">Veiligheid</span>
+      <h3>LINK Guardian</h3>
+      <p>Voor ouders, skischolen en groepen. Altijd weten waar iedereen is — zonder telefoon, zonder signaal.</p>
+      <a href="guardian.html" class="vk-link">Bekijk Guardian →</a>
+    </div>
+    <!-- LINK Flow -->
+    <div class="vk fade-up">
+      <div class="vk-nr">02 — Prestatie</div>
+      <div class="vk-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <span class="vk-badge">Prestatie</span>
+      <h3>LINK Flow</h3>
+      <p>Voor de skiër die gefocust wil blijven op de piste. Realtime data, nooit meer je telefoon pakken.</p>
+      <a href="flow.html" class="vk-link">Bekijk Flow →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LINK GUARDIAN ═══ -->
+<section class="section-grijs" id="guardian">
+  <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem,7vw,9rem); align-items: center;">
+    <div class="fade-up">
+      <div class="variant-badge licht"><span class="badge-dot"></span>Variant 02 — Veiligheid</div>
+      <h2 class="groot donker" style="margin-bottom: 0.8rem;">LINK Guardian</h2>
+      <p class="body-tekst grijs" style="margin-bottom: 0.5rem;">Voor ouders met kinderen, skischolen, gidsen en off-piste avonturiers. Rust die je voelt.</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-dot feature-dot-licht">
+            <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5"/><circle cx="7" cy="7" r="2.5" stroke-dasharray="1 1.5"/></svg>
+          </div>
+          <div class="feature-tekst">
+            <h4 class="donker">Virtual Leash</h4>
+            <p class="grijs">Stel een maximale afstand in — bijv. 50 meter. Wijkt je kind daar te ver van af? Dan trillen de pucks van jullie allebei direct. Geen app nodig, geen scherm.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot feature-dot-licht">
+            <svg viewBox="0 0 14 14"><path d="M7 1l1.5 3 3.5.5-2.5 2.5.5 3.5L7 9l-3 1.5.5-3.5L2 4.5l3.5-.5z"/></svg>
+          </div>
+          <div class="feature-tekst">
+            <h4 class="donker">Panic Signal (SOS)</h4>
+            <p class="grijs">Houd de puck 3 seconden ingedrukt. Een intens SOS-signaal gaat naar de hele groep. Hun pucks wijzen direct de weg naar de persoon in nood. Geen bereik vereist.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot feature-dot-licht">
+            <svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg>
+          </div>
+          <div class="feature-tekst">
+            <h4 class="donker">Fog-Navigation</h4>
+            <p class="grijs">Plotselinge mist? De puck fungeert als een voelbaar kompas. Hij leidt je terug naar de groep of het basisstation op basis van de laatste bekende veilige locatie.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a href="guardian.html" class="btn-oranje" style="display:inline-flex; align-items:center; gap:0.45rem; background:var(--zwart); color:#fff; font-size:0.88rem; padding:0.8rem 1.8rem; border-radius:100px; font-weight:700; font-family:var(--font); transition:background 0.2s, transform 0.2s; text-decoration:none;" onmouseover="this.style.background='#1a1a1a';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='var(--zwart)';this.style.transform='none'">
+          Bekijk productpagina →
+        </a>
+        <a href="#aanmelden" class="btn-ghost" style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.88rem; padding:0.8rem 1.7rem; border-radius:100px; font-weight:600; font-family:var(--font); background:transparent; color:var(--grijs-mid); border:1.5px solid rgba(13,13,13,0.18); text-decoration:none; transition:border-color 0.2s, color 0.2s;" onmouseover="this.style.borderColor='rgba(13,13,13,0.4)';this.style.color='var(--zwart)'" onmouseout="this.style.borderColor='rgba(13,13,13,0.18)';this.style.color='var(--grijs-mid)'">
+          Reserveer nu
+        </a>
+      </div>
+    </div>
+    <div class="fade-up">
+      <img
+        src="LINK GUARDIAN MOEDER KIND.png"
+        alt="Moeder en kind op de piste met LINK Guardian"
+        loading="lazy"
+        style="width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LINK FLOW PRODUCT ═══ -->
+<section class="section-licht" id="flow-product">
+  <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem,7vw,9rem); align-items: center;">
+    <div class="fade-up" style="order:-1;">
+      <img
+        src="LINK FLOW 2 MODEL.png"
+        alt="Vrienden op de piste met LINK Flow"
+        loading="lazy"
+        style="width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;"
+      />
+    </div>
+    <div class="fade-up">
+      <div class="variant-badge donker" style="background:rgba(33,150,243,0.12);border:1px solid rgba(33,150,243,0.3);color:#1565C0;"><span class="badge-dot" style="background:#1565C0;"></span>Variant 01 — Sociaal</div>
+      <h2 class="groot donker" style="margin-bottom: 0.8rem;">Link Flow</h2>
+      <p class="body-tekst grijs" style="margin-bottom: 0.5rem;">Voor vriendengroepen en fanatieke skiërs. Blijf verbonden zonder je ritme te breken.</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-dot" style="background:#2196F3;box-shadow:0 0 14px rgba(33,150,243,0.5);">
+            <svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><path d="M7 1a6 6 0 0 1 0 12"/><path d="M7 3a4 4 0 0 1 0 8"/><path d="M1 7a6 6 0 0 0 6 6"/><path d="M3 7a4 4 0 0 0 4 4"/></svg>
+          </div>
+          <div class="feature-tekst">
+            <h4 class="donker">Meet-Up Ping</h4>
+            <p class="grijs">Druk op de puck als je bij de lift staat. De rest van de groep voelt via trillingen direct welke kant ze op moeten — geen appjes, geen bellen.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot" style="background:#2196F3;box-shadow:0 0 14px rgba(33,150,243,0.5);">
+            <svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2"/><circle cx="7" cy="7" r="5" stroke-dasharray="2 2"/></svg>
+          </div>
+          <div class="feature-tekst">
+            <h4 class="donker">Proximity Buzz</h4>
+            <p class="grijs">Een zachte puls bevestigt dat je hele groep nog binnen 200 meter is. Je hoeft niet meer achterom te kijken om te weten dat niemand kwijt is.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot" style="background:#2196F3;box-shadow:0 0 14px rgba(33,150,243,0.5);">
+            <svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5a4 4 0 0 1-4 4M3 9a4 4 0 0 1 4-4M7 1v12M1 7h12"/></svg>
+          </div>
+          <div class="feature-tekst">
+            <h4 class="donker">Ghost-Mode</h4>
+            <p class="grijs">Activeer Ghost-Mode en je bent onzichtbaar voor de groep — maar ze kunnen jou bij de lunch alsnog vinden wanneer het tijd is.</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a href="flow.html" style="display:inline-flex; align-items:center; gap:0.45rem; background:#2196F3; color:#fff; font-size:0.88rem; padding:0.8rem 1.8rem; border-radius:100px; font-weight:700; font-family:var(--font); transition:background 0.2s, transform 0.2s; text-decoration:none;" onmouseover="this.style.background='#1565C0';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#2196F3';this.style.transform='none'">
+          Bekijk productpagina →
+        </a>
+        <a href="#aanmelden" style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.88rem; padding:0.8rem 1.7rem; border-radius:100px; font-weight:600; font-family:var(--font); background:transparent; color:var(--grijs-mid); border:1.5px solid rgba(13,13,13,0.18); text-decoration:none; transition:border-color 0.2s, color 0.2s;" onmouseover="this.style.borderColor='rgba(13,13,13,0.4)';this.style.color='var(--zwart)'" onmouseout="this.style.borderColor='rgba(13,13,13,0.18)';this.style.color='var(--grijs-mid)'">
+          Reserveer nu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ═══ -->
+<div class="stats-bar">
+  <div class="stat-item fade-up"><div class="stat-number">7 dgn</div><div class="stat-label">Batterijduur</div></div>
+  <div class="stat-item fade-up"><div class="stat-number">5 km</div><div class="stat-label">LoRa bereik</div></div>
+  <div class="stat-item fade-up"><div class="stat-number">0G</div><div class="stat-label">Geen 4G nodig</div></div>
+  <div class="stat-item fade-up"><div class="stat-number">2</div><div class="stat-label">Varianten</div></div>
+</div>
+
+<!-- ═══ USE CASES GRID ═══ -->
+<section class="section-donker">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="max-width: 560px; margin-bottom: 0;">
+      <div class="section-label-wit fade-up">Wie gebruikt LINK?</div>
+      <h2 class="groot wit fade-up">Voor iedereen<br/>die de berg opkomt.</h2>
+    </div>
+    <div class="use-grid">
+      <div class="use-kaart fade-up">
+        <div class="use-kaart-img">
+          <img src="Familie LINK.jpg" alt="Familie op de piste met LINK" loading="lazy" />
+        </div>
+        <div class="use-kaart-body">
+          <h4>Gezinnen op vakantie</h4>
+          <p>Geef elk kind een puck. Weet altijd waar ze zijn — zonder schermen en zonder zorgen.</p>
+        </div>
+      </div>
+      <div class="use-kaart fade-up">
+        <div class="use-kaart-img">
+          <img src="Vriendengroep LINK.jpg" alt="Vriendengroep op de piste met LINK" loading="lazy" />
+        </div>
+        <div class="use-kaart-body">
+          <h4>Vriendengroepen</h4>
+          <p>Splits de groep gerust op. Link Flow houdt iedereen verbonden — voor de Meet-Up Ping als jij beneden staat.</p>
+        </div>
+      </div>
+      <div class="use-kaart fade-up">
+        <div class="use-kaart-img">
+          <img src="fANATIEK.jpg" alt="Fanatieke skiër off-piste" loading="lazy" />
+        </div>
+        <div class="use-kaart-body">
+          <h4>Gidsen &amp; off-piste</h4>
+          <p>Fog-Navigation en SOS houden je groep veilig — ook bij plotselinge mist of in het terrein buiten de piste.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section" id="aanmelden">
+  <div class="section-label-wit fade-up">Vroegboeking</div>
+  <h2 class="fade-up">Klaar om verbonden te<br/>gaan skiën?</h2>
+  <p class="fade-up">Meld je aan voor de vroegboekerslijst en ontvang als eerste toegang tot LINK — inclusief introductiekorting en een persoonlijke uitnodiging voor de bètalancering.</p>
+  <div class="cta-form fade-up">
+    <input type="email" class="cta-input" placeholder="jouw@email.nl" />
+    <button class="btn-oranje" type="submit">Aanmelden →</button>
+  </div>
+  <p style="margin-top: 1.2rem; font-size: 0.76rem; color: rgba(255,255,255,0.28);">Geen spam. Geen verplichtingen. Uitschrijven wanneer je wilt.</p>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#"><img src="Brand_assets/logo LINK.png" alt="LINK" loading="lazy" /></a>
+      <p>LINK is een screenloze wearable voor wintersporters die verbonden willen blijven — zonder ooit hun telefoon te pakken.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="index.html#flow">Link Flow</a></li>
+        <li><a href="guardian.html">LINK Guardian</a></li>
+        <li><a href="index.html#hoe">Hoe het werkt</a></li>
+        <li><a href="#">Specificaties</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informatie</h4>
+      <ul>
+        <li><a href="#">Veiligheid</a></li>
+        <li><a href="#">LoRa Technologie</a></li>
+        <li><a href="#">Handleiding</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bedrijf</h4>
+      <ul>
+        <li><a href="about.html">Over LINK</a></li>
+        <li><a href="#">Pers &amp; media</a></li>
+        <li><a href="#">Privacybeleid</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Project LINK. Alle rechten voorbehouden.</p>
+    <div class="social-row">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">𝕏</a>
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">▶</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* ═══════════════════════════════════════════
+   SCROLL EXPANSION HERO  — vanilla JS port
+   of the ScrollExpandMedia React component.
+
+   Logic mirrors the original exactly:
+   • wheel / touch events intercepted while !expanded
+   • scrollProgress 0→1 drives width, height,
+     borderRadius, bg opacity, title translateX,
+     overlay opacity
+   • on progress >= 1 → unlock normal page scroll
+     + fade in revealed content
+   • on scroll-up past top while expanded → collapse
+═══════════════════════════════════════════ */
+(function () {
+  var prog     = 0;
+  var expanded = false;
+  var tY       = 0;   // touch start Y
+
+  var media   = document.getElementById('seh-media');
+  var bg      = document.getElementById('seh-bg');
+  var ovl     = document.getElementById('seh-media-overlay');
+  var ttlL    = document.getElementById('seh-ttl-left');
+  var ttlR    = document.getElementById('seh-ttl-right');
+  var lblA    = document.getElementById('seh-lbl-a');
+  var lblB    = document.getElementById('seh-lbl-b');
+  var reveal  = document.getElementById('seh-revealed');
+
+  if (!media) return;
+
+  /* Read the photo's natural aspect ratio so the container always
+     keeps the same proportions — no letterbox, no zoom/crop shift. */
+  var imgRatio = 2 / 3;   /* portrait fallback until image loads      */
+  var sehImg   = media.querySelector('img');
+
+  function readRatio() {
+    if (sehImg.naturalWidth > 0) {
+      imgRatio = sehImg.naturalWidth / sehImg.naturalHeight;
+    }
+  }
+  if (sehImg.complete) { readRatio(); }
+  else { sehImg.addEventListener('load', readRatio); }
+
+  function apply(p) {
+    p = Math.max(0, Math.min(1, p));
+    prog = p;
+
+    var mob    = window.innerWidth < 768;
+    var startW = 300;
+    var endW   = window.innerWidth * (mob ? 0.95 : 0.99);
+
+    /* Grow width from startW → full viewport width */
+    var w = startW + p * (endW - startW);
+
+    /* Derive height from width using the photo's own aspect ratio */
+    var h = w / imgRatio;
+
+    /* If that height exceeds the viewport, clamp and scale width back */
+    var maxH = window.innerHeight * 0.94;
+    if (h > maxH) { h = maxH; w = h * imgRatio; }
+
+    var tx  = p * (mob ? 180 : 150);
+    var br  = (1 - p) * 20;
+
+    media.style.width        = w  + 'px';
+    media.style.height       = h  + 'px';
+    media.style.borderRadius = br + 'px';
+
+    bg.style.opacity  = String(1 - p);
+    ovl.style.opacity = String(Math.max(0, 0.5 - p * 0.3));
+
+    ttlL.style.transform = 'translateX(-' + tx + 'vw)';
+    ttlR.style.transform = 'translateX('  + tx + 'vw)';
+    lblA.style.transform = 'translateX(-' + tx + 'vw)';
+    lblB.style.transform = 'translateX('  + tx + 'vw)';
+
+    if (p >= 1) {
+      if (!expanded) {
+        expanded = true;
+        reveal.style.opacity      = '1';
+        reveal.style.pointerEvents = 'auto';
+      }
+    } else if (p < 0.75) {
+      reveal.style.opacity      = '0';
+      reveal.style.pointerEvents = 'none';
+      if (p < 0.5) expanded = false;
+    }
+  }
+
+  /* ── Wheel ── */
+  window.addEventListener('wheel', function (e) {
+    if (expanded && e.deltaY < 0 && window.scrollY <= 5) {
+      /* user scrolled back up to very top — collapse */
+      expanded = false;
+      apply(prog - 0.06);
+      e.preventDefault();
+    } else if (!expanded) {
+      e.preventDefault();
+      apply(prog + e.deltaY * 0.0009);
+    }
+  }, { passive: false });
+
+  /* ── Touch start ── */
+  window.addEventListener('touchstart', function (e) {
+    tY = e.touches[0].clientY;
+  }, { passive: true });
+
+  /* ── Touch move ── */
+  window.addEventListener('touchmove', function (e) {
+    if (!tY) return;
+    var dy = tY - e.touches[0].clientY;   /* positive = scrolling down */
+
+    if (expanded && dy < -20 && window.scrollY <= 5) {
+      expanded = false;
+      apply(prog - 0.06);
+      e.preventDefault();
+    } else if (!expanded) {
+      e.preventDefault();
+      var f = dy < 0 ? 0.008 : 0.005;     /* more sensitive scrolling back */
+      apply(prog + dy * f);
+      tY = e.touches[0].clientY;
+    }
+  }, { passive: false });
+
+  /* ── Touch end ── */
+  window.addEventListener('touchend', function () { tY = 0; });
+
+  /* ── Lock page position while hero is animating ── */
+  window.addEventListener('scroll', function () {
+    if (!expanded) window.scrollTo(0, 0);
+  });
+
+})(); /* end scroll expansion */
+
+
+/* ═══════════════════════════════════════════
+   FADE-UP  on scroll  +  Navbar shadow
+═══════════════════════════════════════════ */
+(function () {
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  document.querySelectorAll('.fade-up').forEach(function (el, i) {
+    el.style.transitionDelay = (i % 5) * 0.07 + 's';
+    observer.observe(el);
+  });
+
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.style.boxShadow = window.scrollY > 30
+      ? '0 2px 30px rgba(0,0,0,0.55)'
+      : 'none';
+  });
+})();
+
+/* Tubelight indicator wordt geladen via navbar.js (zie onderaan body) */
+</script>
+
+
+<!-- specs scroll animatie verwijderd — vervangen door product split -->
+<script>
+(function () {
+  if (false) { /* dead code placeholder */
+  var specIds = [];
+  var ctaEl   = document.getElementById('specs-cta');
+
+  /* Drempelwaarden: bij welk percentage van de scroll elk element verschijnt */
+  var THRESHOLDS = [0.10, 0.25, 0.40, 0.55, 0.68, 0.82]; /* 5 specs + CTA */
+
+  function getProgress() {
+    var rect        = section.getBoundingClientRect();
+    var sH          = section.offsetHeight;
+    var vpH         = window.innerHeight;
+    var scrolled    = Math.max(0, -rect.top);
+    var totalScroll = Math.max(1, sH - vpH);
+    return Math.max(0, Math.min(1, scrolled / totalScroll));
+  }
+
+  function render() {
+    var p = getProgress();
+    specEls.forEach(function (el, i) {
+      if (!el) return;
+      if (p >= THRESHOLDS[i]) el.classList.add('sp-show');
+    });
+    if (ctaEl && p >= THRESHOLDS[5]) ctaEl.classList.add('sp-show');
+  }
+
+  window.addEventListener('scroll', render, { passive: true });
+  render();
+  var _srcR = 0; /* dead code guard */ if(_srcR){var srcR = 0;
+    var scale = R / srcR;
+    ctx.drawImage(
+      puckImg,
+      cx - puckImg.naturalWidth  * 0.52 * scale,
+      cy - puckImg.naturalHeight * 0.47 * scale,
+      puckImg.naturalWidth  * scale,
+      puckImg.naturalHeight * scale
+    );
+
+    /* Radiale fade: binnen 60 % volledig zichtbaar, rand volledig transparant */
+    var fadeGrd = ctx.createRadialGradient(cx, cy, R * 0.60, cx, cy, R);
+    fadeGrd.addColorStop(0,    'rgba(0,0,0,0)');
+    fadeGrd.addColorStop(0.52, 'rgba(0,0,0,0)');
+    fadeGrd.addColorStop(1,    'rgba(0,0,0,1)');
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = fadeGrd;
+    ctx.fillRect(0, 0, S, S);
+    ctx.globalCompositeOperation = 'source-over';
+
+    ctx.restore();
+  }
+
+  /* ── Rotatie & zoom state (globe-stijl) ── */
+  var rotation   = [0, 0];   /* [rotY-graden, rotX-graden] */
+  var autoRotate = true;
+  var zoom       = 1.0;
+  var MIN_ZOOM   = 0.6, MAX_ZOOM = 2.2;
+
+  /* CSS 3D transform op het canvas-element */
+  function applyTransform() {
+    var ry = rotation[0], rx = Math.max(-75, Math.min(75, rotation[1]));
+    canvas.style.transform =
+      'rotateY(' + ry + 'deg)' +
+      ' rotateX(' + rx + 'deg)' +
+      ' scale(' + zoom + ')';
+  }
+
+  /* ── (leeg — teken-functie niet meer per frame nodig) ── */
+  function draw() {
+    var S  = SIZE;
+    var cx = S / 2, cy = S / 2;
+    var R  = S * 0.32 * zoom;   /* puck gezichtsradius */
+    var PH = R * 0.24;
+
+    /* (niet meer gebruikt — afbeelding wordt in drawImg getekend) */
+    void(0);
+  }
+
+  /* ── Animatieloop: alleen CSS transform bijwerken ── */
+  var lastT = 0;
+  function animate(t) {
+    requestAnimationFrame(animate);
+    if (autoRotate) {
+      var dt = Math.min(t - lastT, 100);
+      rotation[0] += 0.5 * (dt / 16.67);   /* 0.5 graden/frame @ 60fps */
+    }
+    lastT = t;
+    applyTransform();
+  }
+  requestAnimationFrame(animate);
+
+  /* ── Muis: slepen = draaien (sensitivity 0.5 — zelfde als globe) ── */
+  canvas.addEventListener('mousedown', function (e) {
+    autoRotate = false;
+    canvas.style.cursor = 'grabbing';
+    var sx = e.clientX, sy = e.clientY, sr = rotation.slice();
+    function onMove(me) {
+      rotation[0] = sr[0] + (me.clientX - sx) * 0.5;
+      rotation[1] = sr[1] - (me.clientY - sy) * 0.5;
+      rotation[1] = Math.max(-90, Math.min(90, rotation[1]));
+    }
+    function onUp() {
+      canvas.style.cursor = 'grab';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      setTimeout(function () { autoRotate = true; }, 3000);
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+
+  /* ── Scroll = zoomen (0.9/1.1 — zelfde als globe) ── */
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * (e.deltaY > 0 ? 0.9 : 1.1)));
+  }, { passive: false });
+
+  /* ── Touch: slepen + pinch-to-zoom ── */
+  var tStart = null, tRot = null, pinch0 = 0;
+  canvas.addEventListener('touchstart', function (e) {
+    autoRotate = false;
+    if (e.touches.length === 1) {
+      tStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      tRot = rotation.slice(); pinch0 = 0;
+    } else if (e.touches.length === 2) {
+      pinch0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+
+  } /* end dead code guard — einde specs placeholder */ }
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════
+     TEXT SCROLL ANIMATION
+═══════════════════════════════════════════ -->
+<script>
+(function () {
+  var inner   = document.getElementById('tsa-inner');
+  var section = document.getElementById('tsa-wrap');
+  if (!inner || !section) return;
+
+  /* Begin-staat: onzichtbaar en verlaagd */
+  inner.style.opacity   = '0';
+  inner.style.transform = 'translateY(80px)';
+
+  /* Ease-out quart voor een zacht, elegant gevoel */
+  function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+
+  /* Progress 0 = sectie komt in beeld, 1 = volledig doorgescrold */
+  function getProgress() {
+    var rect        = section.getBoundingClientRect();
+    var sH          = section.offsetHeight;
+    var vpH         = window.innerHeight;
+    var scrolled    = Math.max(0, -rect.top);
+    var totalScroll = Math.max(1, sH - vpH);
+    return Math.max(0, Math.min(1, scrolled / totalScroll));
+  }
+
+  function render() {
+    var prog = getProgress();
+    /* Animatie voltooid bij 45% scroll — daarna staat tekst rustig stil */
+    var anim = easeOut(Math.min(1, prog / 0.45));
+    inner.style.opacity   = anim;
+    inner.style.transform = 'translateY(' + (80 * (1 - anim)) + 'px)';
+  }
+
+  window.addEventListener('scroll', render, { passive: true });
+  window.addEventListener('resize', render, { passive: true });
+  render();
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════
+     GLASS TESTIMONIAL SWIPER
+═══════════════════════════════════════════ -->
+<script>
+(function () {
+  /* ── SVG icons ── */
+  var I = {
+    star:    '<svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="0.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    shield:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    users:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    zap:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    mappin:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    heart:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    battery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="11" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>'
+  };
+
+  /* ── Reviews data ── */
+  var DATA = [
+    { id:1, initials:'LH', name:'Lars Hendriks', role:'Vader van 2 skiënde kinderen',
+      quote:'Eindelijk geen stress meer als mijn kinderen de rode piste afgaan. LINK Guardian geeft me rust zonder dat ik constant op mijn telefoon hoef te kijken.',
+      tags:[{text:'LINK Guardian',feat:true},{text:'Familie',feat:false}],
+      stats:[{icon:'star',text:'5 sterren'},{icon:'shield',text:'Verified'}],
+      grad:'linear-gradient(135deg,#FF6A00,#ff8c00)' },
+    { id:2, initials:'SB', name:'Sophie van den Berg', role:'Groepsleider skivakantie',
+      quote:'Mijn groep was nog nooit zo gesynchroniseerd op de piste. Iedereen weet waar iedereen is, zonder gedoe.',
+      tags:[{text:'Groepen',feat:false},{text:'LINK Guardian',feat:true}],
+      stats:[{icon:'users',text:'12 personen'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#5e6ad2,#8b5cf6)' },
+    { id:3, initials:'TB', name:'Tim Baumann', role:'Avontuurlijke skiër',
+      quote:'Klein, licht en werkt gewoon. Geen app, geen signaal nodig. Precies wat je wil als je off-piste gaat.',
+      tags:[{text:'Off-piste',feat:false},{text:'LINK Flow',feat:true}],
+      stats:[{icon:'zap',text:'No signal needed'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#10b981,#059669)' },
+    { id:4, initials:'ER', name:'Emma Rousseau', role:'Skiër — Verbier regulier',
+      quote:'Vorig jaar zijn we twee uur kwijt geweest bij Verbier. Dit jaar hadden we LINK. Nooit meer dat gevoel.',
+      tags:[{text:'LINK Guardian',feat:true},{text:'Verbier',feat:false}],
+      stats:[{icon:'mappin',text:'Verbier'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#ec4899,#d946ef)' },
+    { id:5, initials:'ND', name:'Niels Dekker', role:'Freestyle skiër',
+      quote:'De SOS functie heeft mijn vriend geholpen na een val in een dode zone. Absoluut levensreddend apparaatje.',
+      tags:[{text:'SOS',feat:true},{text:'Veiligheid',feat:false}],
+      stats:[{icon:'shield',text:'Levensreddend'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#f59e0b,#d97706)' },
+    { id:6, initials:'JM', name:'Julia Meijer', role:'Skilerares',
+      quote:'Als skileraar gebruik ik LINK Guardian voor mijn groepen. Ouders zijn veel rustiger en ik kan gewoon lesgeven.',
+      tags:[{text:'Skischool',feat:true},{text:'LINK Guardian',feat:false}],
+      stats:[{icon:'users',text:'Skilerares'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#3b82f6,#6366f1)' },
+    { id:7, initials:'MA', name:'Marco Albertini', role:'Italiaanse ski-fanaat',
+      quote:'Zo groot als een knoop maar zo krachtig als een berg. Fantastisch product.',
+      tags:[{text:'Compact',feat:false},{text:'LINK Flow',feat:true}],
+      stats:[{icon:'zap',text:'44mm'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#FF6A00,#ff4500)' },
+    { id:8, initials:'AK', name:'Anna Kowalski', role:'Recreatieve skister',
+      quote:'Mijn man en ik skiën op heel verschillende niveaus. Met LINK vinden we elkaar altijd terug bij de lift.',
+      tags:[{text:'Koppels',feat:false},{text:'LINK Guardian',feat:true}],
+      stats:[{icon:'heart',text:'Koppels'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#10b981,#3b82f6)' },
+    { id:9, initials:'DV', name:'Daan Visser', role:'Wintersport expert',
+      quote:'Werkt bij -20 graden zonder problemen. Batterij gaat de hele week mee. Meer heb ik niet nodig.',
+      tags:[{text:'IP67',feat:true},{text:'7 dagen batterij',feat:false}],
+      stats:[{icon:'battery',text:'7 dagen'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#5e6ad2,#10b981)' },
+    { id:10, initials:'SB', name:'Sarah Bergmann', role:'Avontuurlijke reiziger',
+      quote:'Compact, betrouwbaar en geen abonnement nodig. LINK is het slimste wat ik ooit mee heb genomen naar de bergen.',
+      tags:[{text:'Geen abonnement',feat:true},{text:'Compact',feat:false}],
+      stats:[{icon:'shield',text:'Betrouwbaar'},{icon:'star',text:'5 sterren'}],
+      grad:'linear-gradient(135deg,#f59e0b,#ec4899)' }
+  ];
+
+  var stackEl = document.getElementById('ts-stack');
+  var dotsEl  = document.getElementById('ts-dots');
+  var prevBtn = document.getElementById('ts-prev');
+  var nextBtn = document.getElementById('ts-next');
+  if (!stackEl || !dotsEl) return;
+
+  var total       = DATA.length;
+  var activeIndex = 0;
+  var isDragging  = false;
+  var dragStart   = 0;
+  var dragOffset  = 0;
+  var cards       = [];
+  var dots        = [];
+
+  /* ── Build cards ── */
+  DATA.forEach(function (t) {
+    var tagsHTML  = t.tags.map(function (tag) {
+      return '<span class="ts-tag ' + (tag.feat ? 'ts-tag-feat' : 'ts-tag-def') + '">' + tag.text + '</span>';
+    }).join('');
+    var statsHTML = t.stats.map(function (s) {
+      return '<span class="ts-stat">' + (I[s.icon] || '') + s.text + '</span>';
+    }).join('');
+
+    var card = document.createElement('div');
+    card.className = 'ts-card';
+    card.innerHTML =
+      '<div class="ts-card-header">' +
+        '<div class="ts-avatar" style="background:' + t.grad + '">' + t.initials + '</div>' +
+        '<div><div class="ts-name">' + t.name + '</div><div class="ts-role">' + t.role + '</div></div>' +
+      '</div>' +
+      '<p class="ts-quote">&ldquo;' + t.quote + '&rdquo;</p>' +
+      '<div class="ts-footer"><div class="ts-tags">' + tagsHTML + '</div><div class="ts-stats">' + statsHTML + '</div></div>';
+
+    stackEl.appendChild(card);
+    cards.push(card);
+  });
+
+  /* ── Build dots ── */
+  DATA.forEach(function (_, i) {
+    var dot = document.createElement('button');
+    dot.className = 'ts-dot';
+    dot.setAttribute('aria-label', 'Review ' + (i + 1));
+    dot.addEventListener('click', function () { goTo(i); });
+    dotsEl.appendChild(dot);
+    dots.push(dot);
+  });
+
+  /* ── Navigation ── */
+  function goTo(idx) {
+    activeIndex = (idx + total) % total;
+    dragOffset  = 0;
+    render(true);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(activeIndex - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(activeIndex + 1); });
+
+  /* ── Render ── */
+  var STACK_OFFSET  = 70;  /* px: Y-position of active card from top of container */
+  var BEHIND_STEP_Y = 28;  /* px between stacked cards */
+  var BEHIND_SCALE  = 0.05;
+
+  function render(withAnim) {
+    cards.forEach(function (card, index) {
+      var order = (index - activeIndex + total) % total;
+      var s     = card.style;
+
+      /* Apply/remove spring transition */
+      if (withAnim) {
+        card.classList.remove('ts-dragging');
+      }
+
+      if (order === 0) {
+        s.transform  = 'translateY(' + STACK_OFFSET + 'px) translateX(' + dragOffset + 'px)';
+        s.opacity    = '1';
+        s.zIndex     = total;
+        s.pointerEvents = 'auto';
+      } else if (order === 1) {
+        var y1 = STACK_OFFSET - BEHIND_STEP_Y;
+        s.transform  = 'translateY(' + y1 + 'px) scale(' + (1 - BEHIND_SCALE) + ')';
+        s.opacity    = '0.75';
+        s.zIndex     = total - 1;
+        s.pointerEvents = 'none';
+      } else if (order === 2) {
+        var y2 = STACK_OFFSET - BEHIND_STEP_Y * 2;
+        s.transform  = 'translateY(' + y2 + 'px) scale(' + (1 - BEHIND_SCALE * 2) + ')';
+        s.opacity    = '0.45';
+        s.zIndex     = total - 2;
+        s.pointerEvents = 'none';
+      } else {
+        s.transform  = 'translateY(' + STACK_OFFSET + 'px) scale(0.85)';
+        s.opacity    = '0';
+        s.zIndex     = '0';
+        s.pointerEvents = 'none';
+      }
+    });
+
+    /* Update dots */
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle('active', i === activeIndex);
+    });
+  }
+
+  /* ── Drag (mouse) ── */
+  stackEl.addEventListener('mousedown', function (e) {
+    if (e.target.closest('.ts-btn')) return;
+    isDragging = true;
+    dragStart  = e.clientX;
+    dragOffset = 0;
+    cards[activeIndex] && cards[activeIndex].classList.add('ts-dragging');
+  });
+  document.addEventListener('mousemove', function (e) {
+    if (!isDragging) return;
+    dragOffset = e.clientX - dragStart;
+    render(false);
+  });
+  document.addEventListener('mouseup', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    if (Math.abs(dragOffset) > 60) goTo(activeIndex + (dragOffset < 0 ? 1 : -1));
+    else { dragOffset = 0; render(true); }
+  });
+
+  /* ── Swipe (touch) ── */
+  stackEl.addEventListener('touchstart', function (e) {
+    isDragging = true;
+    dragStart  = e.touches[0].clientX;
+    dragOffset = 0;
+  }, { passive: true });
+  stackEl.addEventListener('touchmove', function (e) {
+    if (!isDragging) return;
+    dragOffset = e.touches[0].clientX - dragStart;
+    render(false);
+  }, { passive: true });
+  stackEl.addEventListener('touchend', function () {
+    if (!isDragging) return;
+    isDragging = false;
+    if (Math.abs(dragOffset) > 60) goTo(activeIndex + (dragOffset < 0 ? 1 : -1));
+    else { dragOffset = 0; render(true); }
+  }, { passive: true });
+
+  /* ── Keyboard ── */
+  document.addEventListener('keydown', function (e) {
+    var r = stackEl.getBoundingClientRect();
+    if (r.top > window.innerHeight || r.bottom < 0) return;
+    if (e.key === 'ArrowLeft')  goTo(activeIndex - 1);
+    if (e.key === 'ArrowRight') goTo(activeIndex + 1);
+  });
+
+  /* ── Auto-play (5 sec) ── */
+  var autoTimer = setInterval(function () {
+    if (!isDragging) goTo(activeIndex + 1);
+  }, 5000);
+  stackEl.addEventListener('mouseenter', function () { clearInterval(autoTimer); });
+  stackEl.addEventListener('mouseleave', function () {
+    autoTimer = setInterval(function () {
+      if (!isDragging) goTo(activeIndex + 1);
+    }, 5000);
+  });
+
+  /* ── Init ── */
+  render(false);
+})();
+</script>
+</body>
+</html>

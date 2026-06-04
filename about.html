@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Over Ons — LINK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    a, article, b, blockquote, body, canvas, div, em, figure, footer, form,
+    h1, h2, h3, h4, h5, h6, header, html, i, img, label, li, menu, nav, ol,
+    p, section, small, span, strong, ul {
+      border: 0; font-size: 100%; margin: 0; padding: 0; vertical-align: baseline;
+    }
+    body, html { min-height: 100%; width: 100%; -webkit-font-smoothing: antialiased; }
+    ul { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    ::selection { background: #FF6A00; color: #fff; }
+
+    :root {
+      --zwart: #0D0D0D;
+      --zwart-mid: #1A1A1A;
+      --zwart-opp: #242424;
+      --oranje: #FF6A00;
+      --oranje-dark: #E05800;
+      --wit: #FEFEFE;
+      --sneeuw: #F4F6F8;
+      --grijs: #8B9AAB;
+      --grijs-mid: #5A6A7A;
+      --font: 'Montserrat', Arial, sans-serif;
+      --font-mono: 'Roboto Mono', 'Courier New', monospace;
+      --margin: clamp(20px, 6vw, 96px);
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--zwart);
+      background: var(--zwart);
+      overflow-x: hidden;
+      line-height: 1;
+    }
+
+    /* ─── NAVBAR ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--margin) 0 20px;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: box-shadow 0.3s;
+    }
+    .nav-logo img { height: 36px; width: auto; }
+    .tl-pill {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px; padding: 4px; gap: 0; overflow: visible;
+    }
+    .tl-item {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      gap: 0.42rem; padding: 0.42rem 0.85rem; border-radius: 100px;
+      font-size: 0.80rem; font-weight: 600; color: rgba(255,255,255,0.48);
+      text-decoration: none; transition: color 0.2s; cursor: pointer;
+      z-index: 1; white-space: nowrap; font-family: var(--font); letter-spacing: 0.01em;
+    }
+    .tl-item:hover { color: rgba(255,255,255,0.88); }
+    .tl-item.active { color: #fff; }
+    .tl-icon { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .tl-label { display: none; }
+    #tl-indicator {
+      position: absolute; top: 4px; height: calc(100% - 8px);
+      background: rgba(255,106,0,0.10); border: 1px solid rgba(255,106,0,0.20);
+      border-radius: 100px; pointer-events: none; z-index: 0; overflow: visible;
+      transition: left 0.45s cubic-bezier(0.34,1.56,0.64,1), width 0.45s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .tl-lamp-bar { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 28px; height: 3px; background: var(--oranje); border-radius: 0 0 3px 3px; }
+    .tl-lamp-glow { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 70px; height: 20px; background: radial-gradient(ellipse 55% 90% at 50% 0%, rgba(255,106,0,0.52), transparent); pointer-events: none; }
+    .nav-cta { background: var(--oranje); color: #fff; font-weight: 700; padding: 0.45rem 1.1rem; border-radius: 100px; font-size: 0.82rem; letter-spacing: 0.02em; transition: background 0.2s, transform 0.2s; font-family: var(--font); text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--oranje-dark); transform: translateY(-1px); }
+    @media (min-width: 860px) { .tl-label { display: inline; } }
+    @media (max-width: 860px) { .tl-item { padding: 0.42rem 0.72rem; } }
+    @media (max-width: 640px) { .nav { padding: 0 1rem; } .tl-item { padding: 0.42rem 0.6rem; } .nav-cta { display: none; } }
+
+    /* ─── HERO ─── */
+    .about-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .about-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(20%);
+    }
+    .about-hero-dim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(13,13,13,0.35) 0%,
+        rgba(13,13,13,0.55) 60%,
+        rgba(13,13,13,0.95) 100%
+      );
+    }
+    .about-hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 var(--margin);
+      max-width: 780px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      border: 1px solid rgba(255,106,0,0.35);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--oranje);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.65); }
+    }
+    .about-hero-content h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1.4rem;
+    }
+    .about-hero-content p {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      color: rgba(255,255,255,0.62);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .scroll-hint span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+    }
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,106,0,0.6), transparent);
+      animation: arrow-drop 1.8s ease-in-out infinite;
+    }
+    @keyframes arrow-drop {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ─── STORY SECTION ─── */
+    .story-section {
+      background: var(--zwart);
+      padding: clamp(80px, 12vw, 160px) var(--margin);
+    }
+    .story-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 8rem);
+      align-items: center;
+    }
+    .story-text {}
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      margin-bottom: 1rem;
+    }
+    .story-text h2 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 2rem;
+    }
+    .story-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .story-bullet {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .bullet-num {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--oranje);
+      background: rgba(255,106,0,0.1);
+      border: 1px solid rgba(255,106,0,0.25);
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .story-bullet p {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.62);
+    }
+
+    /* Story visual */
+    .story-visual {
+      position: relative;
+    }
+    .story-img-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+    }
+    .story-img-wrap img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .story-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,13,13,0.55) 0%, transparent 60%);
+    }
+    .story-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,106,0,0.3);
+      border-radius: 12px;
+      padding: 0.8rem 1.1rem;
+    }
+    .story-badge p {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--oranje);
+      letter-spacing: 0.05em;
+    }
+    .story-badge span {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.45);
+      font-family: var(--font-mono);
+    }
+    .story-float {
+      position: absolute;
+      top: -1.5rem;
+      right: -1.5rem;
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      background: var(--oranje);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(255,106,0,0.45);
+    }
+    .story-float .big { font-size: 1.8rem; font-weight: 900; color: #fff; line-height: 1; }
+    .story-float .sm  { font-size: 0.52rem; font-weight: 700; letter-spacing: 0.12em; color: rgba(255,255,255,0.75); text-transform: uppercase; }
+
+    /* ─── TEAM SECTION ─── */
+    .team-section {
+      background: var(--zwart-mid);
+      padding: clamp(80px, 10vw, 140px) var(--margin);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .team-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .team-header h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .team-header p {
+      font-size: clamp(0.88rem, 1.2vw, 1rem);
+      color: rgba(255,255,255,0.5);
+      line-height: 1.72;
+      max-width: 520px;
+    }
+    .oranje-line {
+      width: 48px;
+      height: 3px;
+      background: var(--oranje);
+      border-radius: 2px;
+      margin: 1.2rem auto 0;
+    }
+    .team-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .team-card {
+      background: var(--zwart-opp);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .team-card:hover {
+      border-color: rgba(255,106,0,0.35);
+      transform: translateY(-6px);
+    }
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #141418 0%, #1e1e28 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .team-photo-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .avatar-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: rgba(255,106,0,0.1);
+      border: 2px solid rgba(255,106,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-initials {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--oranje);
+      letter-spacing: -0.02em;
+    }
+    .team-photo-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+    /* subtle ski pattern bg */
+    .team-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 30% 70%, rgba(255,106,0,0.06) 0%, transparent 55%),
+                        radial-gradient(circle at 70% 30%, rgba(255,106,0,0.04) 0%, transparent 45%);
+    }
+    .team-info {
+      padding: 1.6rem 1.6rem 1.8rem;
+    }
+    .team-role {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--oranje);
+      margin-bottom: 0.5rem;
+    }
+    .team-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.7rem;
+    }
+    .team-desc {
+      font-size: 0.84rem;
+      line-height: 1.68;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── VALUES STRIP ─── */
+    .values-strip {
+      background: var(--zwart);
+      padding: clamp(72px, 10vw, 130px) var(--margin);
+    }
+    .values-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: clamp(3rem, 6vw, 8rem);
+      align-items: center;
+    }
+    .values-label-col h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .values-label-col h2 em {
+      color: var(--oranje);
+      font-style: normal;
+    }
+    .values-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .value-card {
+      background: var(--zwart-mid);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 1.6rem;
+      transition: border-color 0.2s;
+    }
+    .value-card:hover { border-color: rgba(255,106,0,0.3); }
+    .value-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,106,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .value-icon svg { width: 22px; height: 22px; }
+    .value-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+    .value-card p {
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.48);
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--zwart-mid);
+      padding: clamp(72px, 10vw, 130px) var(--margin);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .cta-section h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.03em;
+    }
+    .cta-section p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.72;
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+    }
+    .btn-oranje {
+      background: var(--oranje);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.95rem 2.2rem;
+      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      font-family: var(--font);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-oranje:hover { background: var(--oranje-dark); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(255,106,0,0.4); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080808;
+      color: rgba(255,255,255,0.45);
+      padding: clamp(48px, 6vw, 80px) var(--margin) clamp(24px, 3vw, 36px);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      padding-bottom: 3rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-logo { display: block; margin-bottom: 1rem; }
+    .footer-logo img { height: 30px; width: auto; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.72; max-width: 240px; }
+    .footer-col h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 1.2rem; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a { font-size: 0.82rem; color: rgba(255,255,255,0.42); transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.74rem; }
+    .social-row { display: flex; gap: 0.7rem; }
+    .social-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: rgba(255,255,255,0.55); font-weight: 600;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .social-btn:hover { background: rgba(255,106,0,0.15); border-color: rgba(255,106,0,0.4); color: #fff; }
+
+    /* ─── FADE-UP ─── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .story-inner { grid-template-columns: 1fr; }
+      .story-visual { order: -1; }
+      .story-img-wrap img { height: 320px; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .values-inner { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .values-cards { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV (gevuld door navbar.js) ═══ -->
+<nav class="nav" id="nav"></nav>
+<script src="navbar.js"></script>
+
+<!-- ═══ HERO ═══ -->
+<section class="about-hero">
+  <img class="about-hero-img" src="IMG_2551.jpeg" alt="Het LINK team" />
+  <div class="about-hero-dim"></div>
+  <div class="about-hero-content">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      Het team achter LINK
+    </div>
+    <h1>Over Ons</h1>
+    <p>Drie skiërs met een missie — de piste veiliger en slimmer maken voor iedereen die de berg opgaat.</p>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ STORY SECTION ═══ -->
+<section class="story-section">
+  <div class="story-inner">
+    <div class="story-text fade-up">
+      <div class="section-label">Ons verhaal</div>
+      <h2>Persoonlijke ervaring.<br/>Echte oplossing.</h2>
+      <div class="story-bullets">
+        <div class="story-bullet">
+          <span class="bullet-num">01</span>
+          <p>Wij zijn drie studenten die allemaal een passie hebben voor skiën — elk seizoen terug naar de bergen.</p>
+        </div>
+        <div class="story-bullet">
+          <span class="bullet-num">02</span>
+          <p>Tijdens onze eigen ski-ervaringen liepen we tegen een frustrerend probleem aan: groepen die elkaar kwijtraken, ouders die hun kinderen niet kunnen vinden, vrienden die eindeloos wachten bij de lift.</p>
+        </div>
+        <div class="story-bullet">
+          <span class="bullet-num">03</span>
+          <p>Dit probleem inspireerde ons om LINK Guardian te starten — een schermloze wearable die je verbindt zonder afleiding.</p>
+        </div>
+        <div class="story-bullet">
+          <span class="bullet-num">04</span>
+          <p>Wij geloven dat onze persoonlijke ervaring ons de beste mensen maakt om dit op te lossen. We bouwen wat we zelf willen gebruiken.</p>
+        </div>
+      </div>
+    </div>
+    <div class="story-visual fade-up">
+      <div class="story-float">
+        <span class="big">3</span>
+        <span class="sm">Founders</span>
+      </div>
+      <div class="story-img-wrap">
+        <img src="IMG_2551.jpeg" alt="Het LINK team op de piste" />
+        <div class="story-img-overlay"></div>
+        <div class="story-badge">
+          <p>LINK Guardian</p>
+          <span>Born on the slopes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM SECTION ═══ -->
+<section class="team-section">
+  <div class="team-header fade-up">
+    <div class="section-label">Het team</div>
+    <h2>Maak kennis met de founders</h2>
+    <p>Drie studenten, één gedeelde frustratie op de piste, en de wil om het beter te doen.</p>
+    <div class="oranje-line"></div>
+  </div>
+  <div class="team-grid">
+
+    <!-- Robin -->
+    <div class="team-card fade-up">
+      <div class="team-photo">
+        <div class="team-photo-inner">
+          <div class="avatar-ring">
+            <span class="avatar-initials">R</span>
+          </div>
+          <span class="team-photo-label">Foto volgt</span>
+        </div>
+      </div>
+      <div class="team-info">
+        <div class="team-role">Co-founder</div>
+        <div class="team-name">Robin</div>
+        <p class="team-desc">Robin combineert technische kennis met een scherp oog voor gebruikerservaring. Als fervent skiër weet hij precies wat er mist op de piste — en hoe je het oplost.</p>
+      </div>
+    </div>
+
+    <!-- Tim -->
+    <div class="team-card fade-up">
+      <div class="team-photo">
+        <div class="team-photo-inner">
+          <div class="avatar-ring">
+            <span class="avatar-initials">T</span>
+          </div>
+          <span class="team-photo-label">Foto volgt</span>
+        </div>
+      </div>
+      <div class="team-info">
+        <div class="team-role">Co-founder</div>
+        <div class="team-name">Tim</div>
+        <p class="team-desc">Tim is de technische motor van het team. Hij vertaalt complexe hardware-uitdagingen naar elegante oplossingen — van LoRa mesh-netwerken tot haptische feedback.</p>
+      </div>
+    </div>
+
+    <!-- Niels -->
+    <div class="team-card fade-up">
+      <div class="team-photo">
+        <div class="team-photo-inner">
+          <div class="avatar-ring">
+            <span class="avatar-initials">N</span>
+          </div>
+          <span class="team-photo-label">Foto volgt</span>
+        </div>
+      </div>
+      <div class="team-info">
+        <div class="team-role">Co-founder</div>
+        <div class="team-name">Niels</div>
+        <p class="team-desc">Niels zorgt dat het verhaal van LINK de wereld bereikt. Met zijn achtergrond in strategie en marketing bouwt hij de brug tussen product en gebruiker.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ VALUES ═══ -->
+<section class="values-strip">
+  <div class="values-inner">
+    <div class="fade-up">
+      <div class="section-label" style="color:var(--oranje);margin-bottom:1rem;">Onze waarden</div>
+      <h2>Gebouwd op <em>echte</em> ervaring.</h2>
+    </div>
+    <div class="values-cards">
+      <div class="value-card fade-up">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <h4>Gedreven door passie</h4>
+        <p>We skiën zelf. Elk ontwerp begint met de vraag: zou ik dit zelf gebruiken op de piste?</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>
+          </svg>
+        </div>
+        <h4>Verbinden zonder scherm</h4>
+        <p>Technologie moet je vrijheid geven, geen schermen toevoegen. Wij bouwen haptisch.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h4>Veiligheid eerst</h4>
+        <p>Van virtual leash tot SOS-signaal — elke feature heeft veiligheid als fundament.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h4>Gebouwd voor de groep</h4>
+        <p>Of je nu met vrienden rijdt of kinderen begeleidt — LINK houdt je bij elkaar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="section-label" style="color:rgba(255,255,255,0.45);margin-bottom:1rem;font-size:0.68rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;" class="fade-up">Vroegboeking</div>
+  <h2 class="fade-up">Klaar om verbonden<br/>te gaan skiën?</h2>
+  <p class="fade-up">Meld je aan voor de vroegboekerslijst en ontvang als eerste toegang tot LINK — inclusief introductiekorting.</p>
+  <a href="index.html#aanmelden" class="btn-oranje fade-up">Meld je aan voor vroegboeking ↗</a>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="index.html"><img src="Brand_assets/logo LINK.png" alt="LINK" loading="lazy" /></a>
+      <p>LINK is een screenloze wearable voor wintersporters die verbonden willen blijven — zonder ooit hun telefoon te pakken.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="flow.html">Link Flow</a></li>
+        <li><a href="guardian.html">LINK Guardian</a></li>
+        <li><a href="index.html#hoe">Hoe het werkt</a></li>
+        <li><a href="#">Specificaties</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informatie</h4>
+      <ul>
+        <li><a href="#">Veiligheid</a></li>
+        <li><a href="#">LoRa Technologie</a></li>
+        <li><a href="#">Handleiding</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bedrijf</h4>
+      <ul>
+        <li><a href="about.html">Over LINK</a></li>
+        <li><a href="#">Pers &amp; media</a></li>
+        <li><a href="#">Privacybeleid</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Project LINK. Alle rechten voorbehouden.</p>
+    <div class="social-row">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">𝕏</a>
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Fade-up on scroll + navbar shadow */
+(function () {
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.fade-up').forEach(function (el, i) {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    observer.observe(el);
+  });
+
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.style.boxShadow = window.scrollY > 30
+      ? '0 2px 30px rgba(0,0,0,0.55)'
+      : 'none';
+  });
+})();
+
+/* Tubelight indicator wordt geladen via navbar.js */
+</script>
+
+</body>
+</html>
